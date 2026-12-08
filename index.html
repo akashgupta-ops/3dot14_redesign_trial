@@ -868,7 +868,6 @@ window.GO = {
       </div>
       <div class="vctl">
         <div class="seg" id="goal" role="radiogroup" aria-label="Campaign goal"><button class="on" role="radio" aria-checked="true">Acquisition</button><button role="radio" aria-checked="false">Retention</button><button role="radio" aria-checked="false">Retargeting</button></div>
-        <label class="slider"><span>Scale</span><input type="range" id="scale" min="1" max="10" value="5"><b id="scaleV">5x</b><span class="srate" id="srate">0 bids/s</span></label>
         <button class="btn btn-o launch" id="launch">Launch campaign <span class="ar">→</span></button>
       </div>
     </div>
@@ -1320,7 +1319,7 @@ function drawField(){
   arcAcc += aps/60*(goal===0 ? 1 : .55);
   while (!RM && arcAcc >= 1){ arcAcc--; launchArc(); if (goal) arcs[arcs.length-1].dim = goal===2 ? .3 : .45; }
   if (frame % 30 === 0){ const now = performance.now(), dt = (now - bidT)/1000; const r = (bids - bidPrev)/Math.max(dt,.001); bidRate += (r - bidRate)*.5; bidPrev = bids; bidT = now;
-    $('#srate').textContent = (bidRate >= 1e6 ? (bidRate/1e6).toFixed(1)+'M' : Math.round(bidRate/1e3)+'k') + ' bids/s'; }
+    const sr = $('#srate'); if (sr) sr.textContent = (bidRate >= 1e6 ? (bidRate/1e6).toFixed(1)+'M' : Math.round(bidRate/1e3)+'k') + ' bids/s'; }
   if (!RM && goal===1 && frame % Math.max(6, 30 - scale*2) === 0) spawnLoop();
 
   tickCampaign();
@@ -1345,7 +1344,7 @@ $$('#goal button').forEach((b,i)=>b.addEventListener('click',()=>{ if (goal===i)
   if (i===1) { lightSome(5); for (let k=0;k<6;k++) setTimeout(spawnLoop, k*120); }
   if (i===2) { LAPSED.forEach(u => { if (u.st===2) u.cool = Math.min(u.cool, 30); }); }
   const kh = $('#kHv'); kh.animate([{transform:'translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:400,easing:'cubic-bezier(.2,.7,.2,1)'}); }));
-const sc = $('#scale'); const setSc = () => { const prev = scale; scale = +sc.value; if (scale > prev){ queue += (scale-prev)*6; const sv = $('#scaleV'); sv.classList.remove('bump'); void sv.offsetWidth; sv.classList.add('bump'); } $('#scaleV').textContent = scale+'x'; sc.style.setProperty('--p', ((scale-1)/9*100)+'%'); }; sc.addEventListener('input', setSc); setSc();
+/* Scale slider removed: volume stays at the default 5x */
 /* LAUNCH CAMPAIGN: 5-step wizard, then a live (simulated) campaign on the globe */
 const REG = {'South Asia':['Delhi NCR','Mumbai','Bengaluru','Dhaka','Karachi'], 'Southeast Asia':['Jakarta','Singapore','Manila','Bangkok','Ho Chi Minh City','Kuala Lumpur'], 'Middle East':['Dubai','Riyadh','Istanbul','Cairo'], 'Africa':['Lagos','Nairobi','Cairo'], 'Europe':['London','Berlin','Madrid','Istanbul'], 'Americas':['New York','San Francisco','Mexico City','São Paulo','Bogotá'], 'East Asia':['Tokyo','Seoul','Sydney']};
 const CPM = {'South Asia':1.1,'Southeast Asia':1.6,'Middle East':3.2,'Africa':1.0,'Europe':4.6,'Americas':5.4,'East Asia':4.8};
