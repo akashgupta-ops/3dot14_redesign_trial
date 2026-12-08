@@ -1165,7 +1165,7 @@ requestAnimationFrame(loop);
   addEventListener('pointerup', () => root.classList.remove('go-cur-down'));
   function tick(){
     const k = RM ? 1 : .18; rx += (mx-rx)*k; ry += (my-ry)*k;
-    d.style.transform = `translate3d(${mx}px,${my}px,0)`; r.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    d.style.transform = `translate3d(${mx}px,${my}px,0)`; r.style.translate = `${rx}px ${ry}px`;
     if (Math.abs(mx-rx) + Math.abs(my-ry) > .3) requestAnimationFrame(tick); else run = false;
   }
 })();
