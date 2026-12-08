@@ -296,9 +296,6 @@ section{position:relative}
 .t2{background:#FFF0E6;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:18% 14%}
 .t2 i{border-radius:6px;background:#F26B1D}.t2 i:nth-child(2){background:#1D5FD1}.t2 i:nth-child(3){background:#0B1220}
 .t3{background:#EEF3FC}.t3 i{position:absolute;left:12%;right:12%;bottom:14%;height:22%;border-radius:6px;background:#1D5FD1}
-.sw{flex:none;width:46px;height:28px;border-radius:999px;border:0;background:#CFD8E8;position:relative;cursor:pointer;transition:background .2s}
-.sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(11,18,32,.3);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-.sw.on{background:var(--orange)}.sw.on i{transform:translateX(18px)}
 .rv{display:grid;grid-template-columns:auto 1fr;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .rv dt,.rv dd{margin:0;padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px}
 .rv dt{color:var(--muted);background:#F7F9FC}
@@ -583,7 +580,6 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .cv{position:relative}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
 .cfoot{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .cfoot b{color:var(--text)}
-.note{font-size:12px;color:var(--dim)}
 .segr{display:flex;background:#EEF2F8;border-radius:10px;padding:3px;gap:2px}
 .segr button{background:none;border:0;border-radius:8px;font:500 13px 'PP Mori','Hanken Grotesk',system-ui,sans-serif;color:var(--muted);padding:0 12px;min-height:34px;cursor:pointer;transition:.2s}
 .segr button:hover{color:var(--text)}
@@ -609,21 +605,10 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .mchips button.on{background:#0B1220;border-color:#0B1220;color:#fff}
 .buy svg{display:block;width:100%;height:70px;margin-top:10px}
 .buy .cap{font-size:12.5px;color:var(--muted);margin-top:4px;min-height:18px}
-/* signal mixer */
-.mix{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
-.sigs{display:flex;flex-direction:column;gap:10px}
-.sig{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px 18px;border:1px solid var(--line2);border-radius:16px;background:#fff;cursor:pointer;font:inherit;color:var(--text);transition:.2s}
-.sig:hover{border-color:#AFC0DA}
-.sig .sw{margin-top:2px}
-.sig b{display:block;font-size:15px;font-weight:600}
-.sig small{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:2px}
-.sig.on{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
-.meters{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}
-.meter span{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
-.meter span b{font:600 15px var(--display);color:var(--text)}
-.meter i{display:block;height:6px;border-radius:6px;background:#E6EBF3;margin-top:6px;overflow:hidden}
-.meter i u{display:block;height:100%;width:50%;border-radius:6px;background:var(--blue2);transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.meter.o i u{background:var(--orange)}
+/* signal list (card 02) */
+.sigl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.sigl li{padding-left:14px;position:relative}.sigl li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.sigl b{display:block;color:var(--text);font-weight:600}
 /* formats */
 .fmt{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px;align-items:center}
 .ftabs{display:flex;flex-direction:column;gap:8px}
@@ -635,8 +620,6 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .desk{flex:1;max-width:430px;border-radius:14px;border:1px solid var(--line2);background:#fff;overflow:hidden;box-shadow:0 20px 40px -24px rgba(11,18,32,.35)}
 .desk .bar3{display:flex;gap:5px;padding:8px 10px;border-bottom:1px solid var(--line);background:#F7F9FC}.desk .bar3 i{width:8px;height:8px;border-radius:50%;background:#DCE3EE}
 .desk .pg{position:relative;padding:14px;height:250px;display:grid;grid-template-columns:1fr 92px;gap:12px}
-.phone{width:150px;flex:none;border-radius:24px;border:6px solid #0B1220;background:#fff;overflow:hidden;box-shadow:0 20px 40px -20px rgba(11,18,32,.45)}
-.phone .pg{position:relative;height:300px;padding:12px 10px;display:flex;flex-direction:column;gap:7px}
 .ln{height:7px;border-radius:4px;background:#E8EDF5}.ln.s{width:60%}.ln.m{width:82%}.ln.h{height:12px;width:70%;background:#D5DDEA}
 .img{border-radius:8px;background:#EEF2F8;height:54px}
 .col{display:flex;flex-direction:column;gap:7px}
@@ -663,8 +646,8 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .wst small{display:block;font-size:13px;color:var(--muted);line-height:1.5}
 .wst.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
 .wst.on .n{color:var(--orange)}
-@media (max-width:1020px){.ah .wrap,.mix,.fmt{grid-template-columns:minmax(0,1fr)}.ah .wrap{min-height:0}.agrid{grid-template-columns:1fr 1fr}.wsteps{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.agrid{grid-template-columns:1fr}.asec{padding:72px 0}.desk{display:none}.phone{width:180px}.meters{grid-template-columns:1fr}}
+@media (max-width:1020px){.ah .wrap,.fmt{grid-template-columns:minmax(0,1fr)}.ah .wrap{min-height:0}.agrid{grid-template-columns:1fr 1fr}.wsteps{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.agrid{grid-template-columns:1fr}.asec{padding:72px 0}.desk .pg{grid-template-columns:1fr 84px}}
 </style>
 <!-- glass-orbit theme: start (shared across all 5 pages; edit in one place and re-inject) -->
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -690,12 +673,11 @@ body{background:transparent!important}
 @media (prefers-reduced-motion:reduce){.go-aura.live{--live:0}}
 
 /* ---- glass base ---- */
-.card,.acard,.sig,.wst{background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 50px -30px rgba(29,95,209,.4)}
-.sig,.wst{border-radius:18px}
-.sig.on{border-color:var(--text);box-shadow:0 0 0 1px var(--text),0 22px 50px -30px rgba(29,95,209,.4)}
+.card,.acard,.wst{background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 50px -30px rgba(29,95,209,.4)}
+.wst{border-radius:18px}
 .wst.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 22px 50px -30px rgba(242,107,29,.5)}
 .segr{background:rgba(255,255,255,.55);border:1px solid #fff}
-.ctop,.cfoot,.meters,.wsteps{border-color:rgba(11,18,32,.06)}
+.ctop,.cfoot,.wsteps{border-color:rgba(11,18,32,.06)}
 
 /* ---- B6 buttons: press offset ---- */
 .btn{border-radius:8px;transition:transform .12s,box-shadow .12s,background .2s,color .2s}
@@ -707,12 +689,6 @@ body{background:transparent!important}
 .btn:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
 
 /* ---- S6 switch: hairline ---- */
-.sw{background:transparent;width:44px;box-shadow:none}
-.sw::before{content:"";position:absolute;left:4px;right:4px;top:13px;height:2px;border-radius:2px;background:var(--line2);transition:background .25s}
-.sw i{width:20px;height:20px;top:4px;left:2px;background:#fff;border:2px solid var(--text);box-shadow:none}
-.sw.on{background:transparent}
-.sw.on::before{background:var(--orange)}
-.sw.on i{transform:translateX(20px);background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 5px rgba(242,107,29,.16)}
 
 /* ---- C5 cards: editorial (rule + outline number, no box) ---- */
 .acard{position:relative;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid rgba(11,18,32,.18);border-radius:0;box-shadow:none!important;padding:22px 0 30px}
@@ -854,7 +830,7 @@ window.GO = {
     <div class="card reveal" role="region" aria-label="Media path builder">
       <div class="ctop"><span class="t"><i></i>Your media path</span><div class="segr" id="obj" role="radiogroup" aria-label="Objective"><button class="on" role="radio" aria-checked="true">Awareness</button><button role="radio" aria-checked="false">Consideration</button><button role="radio" aria-checked="false">Performance</button></div></div>
       <div class="cv" id="pcv" style="height:380px"><canvas id="pc" aria-hidden="true"></canvas></div>
-      <div class="cfoot"><span id="pSum">—</span><span class="note">click any node to adjust</span></div>
+      <div class="cfoot"><span id="pSum">—</span></div>
     </div>
   </div>
 </section>
@@ -863,31 +839,14 @@ window.GO = {
   <section class="asec" id="adv">
     <div class="ash reveal"><span class="ey">Advertiser advantage</span><h2>From audience strategy to campaign execution.</h2><p>Build campaigns around the environments, signals and formats that make sense for your objective, then continuously refine performance.</p></div>
     <div class="agrid">
-      <article class="acard reveal"><span class="n">01</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Premium media access</h3><p>Activate across relevant web, app, video and CTV inventory, with curated and private pathways where appropriate.</p>
-        <div class="ext mchips" id="inv"><button class="on">Web</button><button class="on">App</button><button>Video</button><button>CTV</button></div></article>
-      <article class="acard reveal"><span class="n">02</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><h3>Audience &amp; contextual intelligence</h3><p>Combine content context, audience attributes, location, device and other available signals to improve relevance without relying on a single targeting method.</p></article>
+      <article class="acard reveal"><span class="n">01</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Premium media access</h3><p>Activate across relevant web, app, video and CTV inventory, with curated and private pathways where appropriate.</p></article>
+      <article class="acard reveal"><span class="n">02</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><h3>Audience &amp; contextual intelligence</h3><p>Build relevance from multiple signals rather than one perfect identifier, choosing the right mix for each environment and campaign.</p>
+        <ul class="sigl"><li><b>Contextual</b>Content categories, topics and page environments.</li><li><b>Audience &amp; first-party</b>Richer publisher signals, where appropriately permissioned.</li><li><b>Geo, device &amp; environment</b>Market, device type and operating environment.</li><li><b>Performance learning</b>Response data shows where budget works hardest.</li></ul></article>
       <article class="acard reveal buy"><span class="n">03</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg></span><h3>Flexible buying models</h3><p>Support open auction, private marketplace and direct activation strategies according to campaign goals and supply availability.</p>
         <div class="ext"><div class="mchips" id="bm"><button class="on">Open auction</button><button>PMP</button><button>Direct</button></div><svg id="bmSvg" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"></svg><div class="cap" id="bmCap"></div></div></article>
       <article class="acard reveal"><span class="n">04</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>High-attention formats</h3><p>Go beyond standard display with video, native, rich-media and high-impact opportunities where supported by the publisher environment.</p></article>
       <article class="acard reveal"><span class="n">05</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9.5 12l3.5 3.5L20 6"/><path d="M15 6h5v5"/></svg></span><h3>Hands-on optimisation</h3><p>Use delivery and performance signals to refine bidding, supply paths, targeting, placements and creative strategy over the life of a campaign.</p></article>
       <article class="acard reveal"><span class="n">06</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Transparent reporting</h3><p>Keep campaign teams informed with clear visibility into delivery, performance patterns and optimisation decisions.</p></article>
-    </div>
-  </section>
-
-  <section class="asec">
-    <div class="ash reveal"><span class="ey">Targeting that adapts</span><h2>Build relevance from multiple signals.</h2><p>Modern targeting is not about finding one perfect identifier. It is about combining the signals available for each environment and selecting the most appropriate strategy for the campaign.</p></div>
-    <div class="mix">
-      <div class="sigs reveal" id="sigs">
-        <button class="sig on" aria-pressed="true"><span class="sw on"><i></i></span><span><b>Contextual intelligence</b><small>Align campaigns with relevant content categories, topics and page environments.</small></span></button>
-        <button class="sig" aria-pressed="false"><span class="sw"><i></i></span><span><b>Audience &amp; first-party opportunities</b><small>Where available and appropriately permissioned, activate richer publisher or audience signals.</small></span></button>
-        <button class="sig" aria-pressed="false"><span class="sw"><i></i></span><span><b>Geo, device &amp; environment</b><small>Refine delivery by market, device type, operating environment and other practical campaign parameters.</small></span></button>
-        <button class="sig" aria-pressed="false"><span class="sw"><i></i></span><span><b>Performance-based learning</b><small>Use campaign response data to identify where budget is creating the strongest signal.</small></span></button>
-      </div>
-      <div class="card reveal">
-        <div class="ctop"><span class="t"><i></i>Audience match</span><span class="tag">illustrative · toggle signals</span></div>
-        <div class="cv" id="scv" style="height:340px"><canvas id="sc" aria-hidden="true"></canvas></div>
-        <div class="meters"><div class="meter o"><span>Relevance <b id="mRel">0%</b></span><i><u id="uRel"></u></i></div><div class="meter"><span>Reach <b id="mReach">0%</b></span><i><u id="uReach"></u></i></div></div>
-      </div>
     </div>
   </section>
 
@@ -909,12 +868,6 @@ window.GO = {
               <div class="ad" data-f="1" style="left:14px;top:40px;width:calc(100% - 134px);height:108px"><span class="tagad">Ad · 0:15</span><span class="play"></span><span class="prog"></span></div>
               <div class="ad nat" data-f="2" style="left:14px;top:146px;width:calc(100% - 134px);height:62px"><span class="ni2"></span><span class="nt"><span style="font-size:8.5px">Sponsored</span><b>Your brand story</b>Read more</span></div>
               <div class="ad hi" data-f="3" style="left:14px;right:14px;top:14px;height:96px"><span class="tagad">Ad</span><span class="x">×</span>Launch day<span class="cta2">Discover</span></div>
-            </div></div>
-          <div class="phone" aria-hidden="true"><div class="pg"><div class="ln h"></div><div class="img"></div><div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="img" style="height:40px"></div><div class="ln m"></div><div class="ln"></div>
-              <div class="ad" data-f="0" style="left:8px;right:8px;bottom:10px;height:30px"><span class="tagad" style="top:2px">Ad</span>Your brand<span class="cta2">Shop</span></div>
-              <div class="ad" data-f="1" style="left:8px;right:8px;top:30px;height:80px"><span class="tagad">Ad · 0:15</span><span class="play"></span><span class="prog"></span></div>
-              <div class="ad nat" data-f="2" style="left:8px;right:8px;top:150px;height:56px"><span class="ni2" style="width:36px"></span><span class="nt"><span style="font-size:8px">Sponsored</span><b>Your brand story</b></span></div>
-              <div class="ad hi" data-f="3" style="inset:0;border-radius:0"><span class="tagad">Ad</span><span class="x">×</span>Launch day<span class="cta2">Discover</span></div>
             </div></div>
         </div>
       </div>
@@ -1129,7 +1082,6 @@ $('#planBtn').addEventListener('click', e => { e.preventDefault(); openLead({goa
 $('#ctaBtn').addEventListener('click', e => { e.preventDefault(); openLead({goal: GOALMAP[obj], msg: pathMsg()}); });
 
 /* ---- 2. ADVANTAGE CARD EXTRAS ---- */
-$$('#inv button').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); if (!$$('#inv button.on').length) b.classList.add('on'); }));
 const BM = [{n:9, cap:'Many buyers compete in real time for each impression.'},{n:3, cap:'Invited buyers get priority access to curated supply.'},{n:1, cap:'One-to-one deal with a publisher at agreed terms.'}];
 function drawBM(i){ const m = BM[i], s = $('#bmSvg'); let h = '';
   for (let k=0;k<m.n;k++){ const y = m.n===1 ? 35 : 6 + k*(58/(m.n-1)); h += `<path d="M14 ${y} C 120 ${y}, 150 35, 250 35" fill="none" stroke="${i===0?'rgba(11,18,32,.35)':'#F26B1D'}" stroke-width="${i===2?2.2:1.2}" vector-effect="non-scaling-stroke"/><circle cx="12" cy="${y}" r="3" fill="#0B1220"/>`; }
@@ -1137,29 +1089,6 @@ function drawBM(i){ const m = BM[i], s = $('#bmSvg'); let h = '';
   s.innerHTML = h; $('#bmCap').textContent = m.cap; }
 $$('#bm button').forEach((b,i) => b.addEventListener('click', () => { $$('#bm button').forEach(x => x.classList.toggle('on', x===b)); drawBM(i); }));
 drawBM(0);
-
-/* ---- 3. SIGNAL MIXER ---- */
-const scv = $('#sc'); let sx_, SXW, SXH; visIO.observe(scv);
-const PP = Array.from({length:340}, () => ({a: Math.random()*6.283, r: Math.sqrt(Math.random()), f:[Math.random(),Math.random(),Math.random(),Math.random()], x:0, y:0, m:0}));
-const sigOn = [true,false,false,false], PASS = [.5,.55,.6,.65];
-const sigs = $$('#sigs .sig');
-sigs.forEach((b,i) => b.addEventListener('click', () => { sigOn[i] = !sigOn[i]; b.classList.toggle('on', sigOn[i]); b.querySelector('.sw').classList.toggle('on', sigOn[i]); b.setAttribute('aria-pressed', sigOn[i]); mixUpd(); }));
-function mixUpd(){ const n = sigOn.filter(Boolean).length; let m = 0; PP.forEach(p => { p.match = sigOn.every((on,i) => !on || p.f[i] < PASS[i]); if (p.match) m++; });
-  const reach = Math.round(m/PP.length*100), rel = Math.round(28 + n*17 + (sigOn[3]?4:0));
-  $('#mRel').textContent = rel+'%'; $('#uRel').style.width = rel+'%'; $('#mReach').textContent = reach+'%'; $('#uReach').style.width = reach+'%'; }
-mixUpd();
-function drawMix(){
-  sx_.clearRect(0,0,SXW,SXH); const cx = SXW/2, cy = SXH/2, R = Math.min(SXW,SXH)*.44;
-  sx_.strokeStyle = 'rgba(11,18,32,.07)'; sx_.lineWidth = 1; [1,.66,.33].forEach(k => { sx_.beginPath(); sx_.arc(cx,cy,R*k,0,6.283); sx_.stroke(); });
-  const n = sigOn.filter(Boolean).length, focus = 1 - n*.17;
-  sx_.strokeStyle = 'rgba(242,107,29,.5)'; sx_.setLineDash([4,4]); sx_.beginPath(); sx_.arc(cx,cy,R*focus*.62+10,0,6.283); sx_.stroke(); sx_.setLineDash([]);
-  PP.forEach(p => { p.a += .0016*(p.match ? 1.6 : 1); const tr = p.match ? p.r*R*focus*.6 : R*(.7 + p.r*.3); const tx = cx + Math.cos(p.a)*tr, ty = cy + Math.sin(p.a)*tr;
-    p.x += ((p.x||tx) === tx ? 0 : (tx - p.x)*.06); p.y += ((p.y||ty) === ty ? 0 : (ty - p.y)*.06); if (!p.x){ p.x = tx; p.y = ty; }
-    p.m += ((p.match?1:0) - p.m)*.08;
-    sx_.fillStyle = p.m > .5 ? `rgba(242,107,29,${(.55+.45*p.m).toFixed(2)})` : `rgba(138,148,168,${(.35-.15*p.m).toFixed(2)})`; sx_.beginPath(); sx_.arc(p.x,p.y, 1.8 + p.m*1.2, 0, 6.283); sx_.fill(); });
-  sx_.fillStyle = '#0B1220'; sx_.beginPath(); sx_.arc(cx,cy,5,0,6.283); sx_.fill();
-  sx_.fillStyle = '#667391'; sx_.font = MONO; sx_.textAlign = 'center'; sx_.fillText('best-fit audience', cx, cy + R*focus*.62 + 28);
-}
 
 /* ---- 4. FORMATS ---- */
 const ftabs = $$('#ftabs .ftab'), FN = ['Display','Video','Native','High-Impact']; let fi = 0, fStart = performance.now(), fHover = false; const FD = 5000;
@@ -1197,11 +1126,11 @@ function drawFlow(now){
 }
 
 
-function resize(){ [px,PW,PH] = fit(pc); [sx_,SXW,SXH] = fit(scv); const wr = wcv.getBoundingClientRect(); wcv.style.height = Math.max(260, Math.min(320, wr.width*.32))+'px'; [wx,WW,WH] = fit(wc); resetCta(); }
+function resize(){ [px,PW,PH] = fit(pc); const wr = wcv.getBoundingClientRect(); wcv.style.height = Math.max(260, Math.min(320, wr.width*.32))+'px'; [wx,WW,WH] = fit(wc); resetCta(); }
 addEventListener('resize', resize); resize(); visIO.observe(cta);
 function loop(now){
   frame++;
-  if (seen(pc)) drawPath(); if (seen(scv)) drawMix(); if (seen(wc)) drawFlow(now); if (seen(cta)) drawCta(); tickF(now);
+  if (seen(pc)) drawPath(); if (seen(wc)) drawFlow(now); if (seen(cta)) drawCta(); tickF(now);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

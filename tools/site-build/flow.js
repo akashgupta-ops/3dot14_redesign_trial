@@ -1,7 +1,8 @@
 
 /* ===================== FLOW WIDGET (new pages) =====================
    Columns of selectable nodes feeding one outcome. Click a node to toggle it; lit paths carry moving signals.
-   Uses the GO node helpers from the Glass Orbit theme. Illustrative only. */
+   Uses the GO node helpers from the Glass Orbit theme. Only emitted on pages whose config has a widget;
+   initFlow() returns early if the host is missing. */
 function initFlow(host, cfg){
   if (!host) return;
   const cv = host.querySelector('canvas'), cx = cv.getContext('2d');

@@ -583,12 +583,9 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .ctop .t{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
 .ctop .t i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(242,107,29,.14);animation:breathe 2.4s infinite}
 .ctop .tag{font:12px var(--mono);color:var(--dim)}
-.big{padding:20px 20px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.big b{font:700 56px var(--display);letter-spacing:-.04em;color:var(--orange);line-height:1;font-variant-numeric:tabular-nums}
-.big span{font-size:15px;color:var(--muted)}
 .cv{position:relative}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
 .note{font-size:12px;color:var(--dim)}
-.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:56px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:56px;overflow:hidden}
 .facts>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px}.facts>div+div{border-left:1px solid var(--line)}
 .facts small{font:11.5px var(--mono);color:var(--dim);letter-spacing:.02em}.facts b{font:600 16px var(--display)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -622,8 +619,8 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .pull{font:600 clamp(24px,2.6vw,34px)/1.3 var(--display);letter-spacing:-.02em;color:var(--text);border-left:3px solid var(--orange);padding-left:24px;margin:8px 0}
 .pn{display:flex;justify-content:space-between;gap:12px;padding:40px 0 0;border-top:1px solid var(--line)}
 .pn a{display:flex;flex-direction:column;gap:4px;font-weight:600}.pn a small{font:12px var(--mono);color:var(--dim);font-weight:400}.pn a:last-child{text-align:right}
-@media (max-width:1020px){.cs-top{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts>div:nth-child(4){border-left:0}.facts>div:nth-child(n+4){border-top:1px solid var(--line)}.stats{grid-template-columns:1fr 1fr}.story{grid-template-columns:minmax(0,1fr);gap:16px}.story h2{position:static}.needs{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.cs-h{padding-top:100px}.facts{grid-template-columns:1fr 1fr}.facts>div{border-left:0!important;border-top:1px solid var(--line)}.facts>div:nth-child(-n+2){border-top:0}.facts>div:nth-child(even){border-left:1px solid var(--line)!important}.stats{grid-template-columns:1fr}.big b{font-size:44px}.stat b{font-size:40px}.story{padding:40px 0}}
+@media (max-width:1020px){.cs-top{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.story{grid-template-columns:minmax(0,1fr);gap:16px}.story h2{position:static}.needs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.cs-h{padding-top:100px}.stats{grid-template-columns:1fr}.stat b{font-size:40px}.story{padding:40px 0}}
 </style>
 <!-- glass-orbit theme: start (shared across all 5 pages; edit in one place and re-inject) -->
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -835,17 +832,13 @@ window.GO = {
       </div>
       <div class="card reveal" role="region" aria-label="A day of first rides">
         <div class="ctop"><span class="t"><i></i>A day of first rides</span><span class="tag">Indonesia · new users</span></div>
-        <div class="big"><b id="rideN">0</b><span>first rides from new users today</span></div>
         <div class="cv" id="dayv" style="height:230px"><canvas id="day" aria-hidden="true"></canvas></div>
-        <div class="ffoot"><span>Hover an hour</span><span class="note">Hourly split is illustrative. Daily total from the campaign.</span></div>
+        <div class="ffoot"><span>Hover an hour</span><span class="note">Hourly split is illustrative.</span></div>
       </div>
     </div>
     <div class="facts reveal">
-      <div><small>CLIENT</small><b>Gojek</b></div>
-      <div><small>CATEGORY</small><b>Delivery</b></div>
-      <div><small>OBJECTIVE</small><b>User acquisition</b></div>
       <div><small>MARKET</small><b>Indonesia</b></div>
-      <div><small>APP INSTALLS</small><b>100,000,000+</b></div>
+      <div><small>OBJECTIVE</small><b>User acquisition</b></div>
     </div>
   </div>
 </section>
@@ -1069,11 +1062,11 @@ const seen = el => onScreen.get(el) === true;
 const smooth = (c, pts) => { c.moveTo(pts[0][0], pts[0][1]); for (let i=0;i<pts.length-1;i++){ const p0 = pts[Math.max(0,i-1)], p1 = pts[i], p2 = pts[i+1], p3 = pts[Math.min(pts.length-1,i+2)];
   c.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6, p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6, p2[0], p2[1]); } };
 
-/* ---- hero: a day of first rides (commute peaks), counter climbs to 1,500+ ---- */
+/* ---- hero: a day of first rides (commute peaks) ---- */
 const day = $('#day'); let dx, DW, DH; visIO.observe(day);
 const HR = [...Array(24)].map((_,h) => .15 + 1.25*Math.exp(-Math.pow((h-7.5)/1.6,2)) + .7*Math.exp(-Math.pow((h-12.5)/1.4,2)) + 1.45*Math.exp(-Math.pow((h-18)/1.8,2)) + (h<5 ? -.1 : 0));
 const HS = HR.reduce((a,b)=>a+b,0), RIDES = HR.map(v => Math.round(v/HS*1500)); RIDES[18] += 1500 - RIDES.reduce((a,b)=>a+b,0);
-let dT = 0, dHov = -1, rideShown = 0;
+let dT = 0, dHov = -1;
 day.addEventListener('mousemove', ev => { const r = day.getBoundingClientRect(); const pl = 34, pr = 14, bw = (DW-pl-pr)/24; dHov = Math.floor((ev.clientX - r.left - pl)/bw); if (dHov < 0 || dHov > 23) dHov = -1; });
 day.addEventListener('mouseleave', () => dHov = -1);
 function drawDay(){
@@ -1081,8 +1074,7 @@ function drawDay(){
   const pl = 34, pr = 14, pt = 14, pb = 26, bw = (DW-pl-pr)/24, mx = Math.max(...RIDES)*1.15, Y = v => pt + (1 - v/mx)*(DH-pt-pb), yb = DH-pb;
   dx.font = '10.5px "PP Mori", "Hanken Grotesk", sans-serif'; dx.textAlign = 'right';
   [0,50,100,150].forEach(v => { if (v > mx) return; const y = Math.round(Y(v))+.5; dx.strokeStyle = '#EEF1F6'; dx.lineWidth = 1; dx.beginPath(); dx.moveTo(pl,y); dx.lineTo(DW-pr,y); dx.stroke(); dx.fillStyle = '#98A2B8'; dx.fillText(v, pl-6, y+3.5); });
-  let total = 0;
-  for (let h=0;h<24;h++){ const f = Math.max(0, Math.min(1, dT - h)), v = RIDES[h]*f; total += v; const x = pl + h*bw + 2, w = bw - 4, y = Y(v), on = h === dHov;
+  for (let h=0;h<24;h++){ const f = Math.max(0, Math.min(1, dT - h)), v = RIDES[h]*f; const x = pl + h*bw + 2, w = bw - 4, y = Y(v), on = h === dHov;
     const g = dx.createLinearGradient(0, y, 0, yb); g.addColorStop(0, on ? '#F26B1D' : (h>=6&&h<=9)||(h>=16&&h<=20) ? '#F48A4A' : '#7FA6E6'); g.addColorStop(1, on ? '#F7A36D' : (h>=6&&h<=9)||(h>=16&&h<=20) ? '#FBD0B3' : '#D5E2F7');
     dx.fillStyle = g; dx.beginPath(); dx.roundRect(x, y, w, Math.max(0, yb-y), [Math.min(4,w/2),Math.min(4,w/2),0,0]); dx.fill(); }
   dx.fillStyle = '#98A2B8'; dx.textAlign = 'center'; [0,6,12,18,23].forEach(h => dx.fillText(h === 0 ? '12am' : h === 12 ? '12pm' : h < 12 ? h+'am' : (h === 23 ? '11pm' : (h-12)+'pm'), pl + h*bw + bw/2, DH-8));
@@ -1090,7 +1082,6 @@ function drawDay(){
   if (dHov >= 0){ const x = pl + dHov*bw + bw/2, y = Y(RIDES[dHov]); const t = `${dHov}:00 · ${RIDES[dHov]} first rides`; dx.font = '600 11.5px "PP Mori", "Hanken Grotesk", sans-serif'; const w = dx.measureText(t).width + 18;
     let bx = Math.max(4, Math.min(DW - w - 4, x - w/2)); dx.save(); dx.shadowColor = 'rgba(11,18,32,.14)'; dx.shadowBlur = 12; dx.shadowOffsetY = 3; dx.fillStyle = '#fff'; dx.beginPath(); dx.roundRect(bx, Math.max(2, y-34), w, 24, 8); dx.fill(); dx.restore();
     dx.fillStyle = '#0B1220'; dx.textAlign = 'left'; dx.fillText(t, bx+9, Math.max(2, y-34)+16); }
-  const tot = Math.round(total); if (tot !== rideShown){ rideShown = tot; $('#rideN').textContent = fmt(tot) + (dT >= 24 ? '+' : ''); }
 }
 
 /* ---- why it worked: install-optimised vs ride-optimised funnel ---- */

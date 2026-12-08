@@ -3,8 +3,9 @@
 import json
 def js(o): return json.dumps(o)
 
-def W(title, cols, out, tag='click any node to adjust', h=340, note='illustrative'):
-    return dict(title=title, cols=[dict(t=t, n=n, on=on) for t, n, on in cols], out=out, tag=tag, h=h, note=note)
+def W(title, cols, out, h=340):
+    """Flow widget: only on pages where the path illustrates the page's own subject."""
+    return dict(title=title, cols=[dict(t=t, n=n, on=on) for t, n, on in cols], out=out, h=h)
 
 FAQ_GENERIC = [
  ('How quickly can a campaign go live?', 'Once goals, tracking and creatives are agreed, most campaigns can launch within days. We start with a test budget, read the early signals and scale what works.'),
@@ -17,21 +18,14 @@ PAGES = [
 dict(file='publishers.html', title='Programmatic for publishers', desc='Grow yield from your app and web inventory with transparent programmatic demand from 3dot14.',
  crumb=('Programmatic','Publishers'), h1='Turn every impression into <em>sustainable yield.</em>',
  lede='Connect your app and web inventory to quality programmatic demand. Keep control of floors, formats and ad quality, and see clearly where revenue comes from.',
- cta='Talk to our yield team', cta2=('How it works','#how'),
+ cta='Talk to our yield team', cta2=('How we work','our-approach.html'),
  widget=W('Your yield path', [('Inventory',['App','Web','Video','CTV'],[0,2]), ('Demand',['Open auction','PMP','Direct'],[0,1]), ('Controls',['Floors','Ad quality','Formats'],[0,1])], 'Higher yield'),
  sections=[
   dict(type='cards', ey='Publisher advantage', h2='More demand, with less noise.', p='Programmatic should add revenue without adding risk to your users\' experience.', items=[
    ('Quality demand','Access advertiser budgets bought through Radian and partner exchanges, with brand-safe creative review.','globe'),
    ('Flexible deal types','Run open auction, private marketplace and direct deals side by side, matched to each placement.','sliders'),
    ('Floor management','Set and refine price floors by format, geo and device so demand competes on fair terms.','coin'),
-   ('High-impact formats','Monetise video, native and rich-media placements that standard units leave on the table.','layout'),
-   ('Ad quality controls','Block categories, advertisers and creative types that don\'t fit your audience.','shield'),
-   ('Clear reporting','See fill, eCPM and revenue by placement and demand source, without black boxes.','bars')]),
-  dict(type='steps', id='how', ey='How it works', h2='From integration to optimised yield.', items=[
-   ('Connect','Integrate through your existing SSP or ad server setup, with our team on hand.'),
-   ('Configure','Agree floors, formats, deal types and ad quality rules for each placement.'),
-   ('Go live','Start receiving bids and track fill and eCPM from day one.'),
-   ('Optimise','Review results together and adjust floors and packages as demand shifts.')]),
+   ('Ad quality controls','Block categories, advertisers and creative types that don\'t fit your audience.','shield')]),
   dict(type='faq', ey='Questions', h2='Publisher FAQ.', items=[
    ('Do I need to change my ad stack?','Usually not. We work alongside your existing SSP or ad server and agree the simplest integration path.'),
    ('Can I block certain advertisers or categories?','Yes. Category, advertiser and creative-type controls are set per placement.'),
@@ -49,13 +43,8 @@ dict(file='user-acquisition.html', title='User acquisition', desc='Acquire high-
    ('Event-based optimisation','Bid toward the post-install events that predict value, not the cheapest install.','target'),
    ('Fraud-free traffic','Filter invalid and suspicious traffic before it reaches your budget.','shield'),
    ('Lookalike audiences','Model your best users and find more people who behave like them.','users'),
-   ('Creative testing','A/B test creatives continuously and shift spend to what converts.','brush'),
-   ('40+ ad exchanges','Reach users across major exchanges in India, SEA, MENA and LATAM.','globe'),
-   ('Transparent reporting','See costs and in-app events by source, creative and audience.','bars')]),
+   ('Creative testing','A/B test creatives continuously and shift spend to what converts.','brush')]),
   dict(type='stats', ey='Results', h2='Proof from our campaigns.', items=[('350+','events daily for Amazon'),('25.8%','lower CPDAU for MPL'),('1,500+','first rides a day for Gojek'),('40+','major ad exchanges')], note='Figures from 3dot14 case studies. See the case studies page for context.'),
-  dict(type='steps', ey='How it works', h2='Launch, learn, scale.', items=[
-   ('Define','Agree the target event, cost goal and markets.'),('Set up','Connect your MMP and creatives; we build audiences.'),
-   ('Launch','Start with a test budget and read early event signals.'),('Scale','Move spend to the sources and creatives that hit the goal.')]),
   dict(type='faq', ey='Questions', h2='UA FAQ.', items=FAQ_GENERIC)],
  cta_h2='Tell us the event that matters. <em>We\'ll find the users who do it.</em>'),
 
@@ -63,18 +52,12 @@ dict(file='branding.html', title='Branding', desc='Build awareness and considera
  crumb=('Grow','Branding'), h1='Get your brand seen by <em>the right people.</em>',
  lede='Reach relevant audiences in quality environments with video, CTV and high-impact formats, and measure attention, not just impressions.',
  cta='Plan a brand campaign', cta2=('Explore formats','#formats'),
- widget=W('Your brand path', [('Inventory',['App','Web','Video','CTV'],[2,3]), ('Signals',['Contextual','Audience','Geo & device'],[0]), ('Formats',['Display','Video','Native','High-impact'],[1,3])], 'Reach & attention'),
  sections=[
   dict(type='cards', id='formats', ey='Brand building', h2='Formats made for attention.', items=[
    ('Video and CTV','Tell the story on the biggest screens and in premium in-app video.','screen'),
    ('High-impact units','Rich-media and takeover placements for launches and key moments.','layout'),
    ('Contextual relevance','Place your brand next to content that fits its message.','target'),
-   ('Brand safety','Category exclusions and quality checks on every placement.','shield'),
-   ('Frequency control','Reach more unique people instead of the same few too often.','sliders'),
    ('Attention reporting','Track reach, completion and engagement alongside delivery.','bars')]),
-  dict(type='steps', ey='How it works', h2='From brief to measured reach.', items=[
-   ('Brief','Share the audience, message and markets.'),('Plan','We recommend formats, inventory and frequency.'),
-   ('Run','Launch across the chosen environments.'),('Learn','Review reach and attention, then refine.')]),
   dict(type='faq', ey='Questions', h2='Branding FAQ.', items=FAQ_GENERIC)],
  cta_h2='Bring us the brand story. <em>We\'ll put it in front of the right people.</em>'),
 
@@ -89,12 +72,7 @@ dict(file='self-serve-dsp.html', title='Self-serve DSP', desc='Run programmatic 
    ('Campaign builder','Set goals, budgets, schedules and markets in one flow.','sliders'),
    ('Audience tools','Build lookalike, contextual and retargeting audiences.','users'),
    ('Bid strategies','Choose CPM, CPI or CPA bidding and let Radian optimise.','coin'),
-   ('Creative manager','Upload, test and rotate creatives across formats.','brush'),
-   ('Live reporting','Watch spend, delivery and in-app events update as they happen.','bars'),
-   ('Expert support','Ask our campaign team for help whenever you want a second view.','users')]),
-  dict(type='steps', ey='Getting started', h2='Four steps to your first campaign.', items=[
-   ('Request access','Tell us about your app and goals.'),('Onboard','Connect tracking and complete a short walkthrough.'),
-   ('Launch','Build your first campaign with a test budget.'),('Scale','Use reporting to grow what works.')]),
+   ('Live reporting','Watch spend, delivery and in-app events update as they happen.','bars')]),
   dict(type='faq', ey='Questions', h2='Self-serve FAQ.', items=[
    ('Is there a minimum budget?','Talk to us about your goals and markets and we\'ll recommend a sensible starting budget.'),
    ('Can I switch to a managed service later?','Yes. You can hand campaigns to our team at any time, or mix self-serve and managed.'),
@@ -105,18 +83,12 @@ dict(file='gaming.html', title='Gaming', desc='Grow mobile games with payers and
  crumb=('Channels','Gaming'), h1='Find players who <em>keep playing.</em>',
  lede='Acquire and re-engage players with Radian, optimised for retention, in-game events and payer value across mobile inventory.',
  cta='Grow your game', cta2=('How we help','#how'),
- widget=W('Your player path', [('Inventory',['Games','Apps','Video','Web'],[0,2]), ('Signals',['Genre','Lookalike','Device'],[0,1]), ('Optimise for',['Installs','Day-7','Payers'],[1,2])], 'Loyal players'),
  sections=[
   dict(type='cards', id='how', ey='Built for games', h2='From install to long-term player.', items=[
    ('Payer modelling','Find users whose behaviour looks like your paying players.','coin'),
    ('Retention goals','Optimise for day-1, day-7 or later retention events.','trend'),
    ('Playable and video','Run playable, rewarded and video creatives where players are.','gamepad'),
-   ('Re-engagement','Bring lapsed players back with timely, relevant creatives.','target'),
-   ('Fraud protection','Keep budget away from invalid installs and fake events.','shield'),
-   ('Cohort reporting','Compare cohorts by source, creative and audience.','bars')]),
-  dict(type='steps', ey='How it works', h2='A loop that learns from your players.', items=[
-   ('Goal','Pick the event that signals a valuable player.'),('Launch','Test audiences and creatives with a starting budget.'),
-   ('Learn','Read retention and payer signals by cohort.'),('Scale','Grow the combinations that bring loyal players.')]),
+   ('Re-engagement','Bring lapsed players back with timely, relevant creatives.','target')]),
   dict(type='faq', ey='Questions', h2='Gaming FAQ.', items=FAQ_GENERIC)],
  cta_h2='Tell us about your game. <em>We\'ll find its best players.</em>'),
 
@@ -132,9 +104,6 @@ dict(file='contextual-targeting.html', title='Contextual targeting', desc='Reach
    ('Brand-safe by design','Exclude sensitive content categories before you bid.','shield'),
    ('Privacy-friendly','Targeting does not depend on personal identifiers.','users'),
    ('Combined signals','Layer context with geo, device and time for sharper reach.','sliders')]),
-  dict(type='steps', ey='Using contextual', h2='Set up in four steps.', items=[
-   ('Choose themes','Pick topics and categories that fit your message.'),('Exclude','Set the content you never want to appear next to.'),
-   ('Launch','Run alongside or instead of audience targeting.'),('Compare','See how contextual performs against other signals.')]),
   dict(type='faq', ey='Questions', h2='Contextual FAQ.', items=[
    ('Does contextual work in apps?','Yes. App category, content and placement signals are used alongside web page content.'),
    ('Can I combine it with audiences?','Yes. Contextual can be layered with lookalike and first-party audiences where available.')])],
@@ -150,12 +119,7 @@ dict(file='machine-learning.html', title='Machine learning', desc='How Radian us
    ('Event prediction','Estimate how likely a user is to complete your target event.','target'),
    ('Value prediction','Estimate expected value so bids reflect what a user is worth.','coin'),
    ('Fraud detection','Score traffic for invalid patterns before spend is committed.','shield'),
-   ('Lookalike modelling','Find new users who resemble your best existing ones.','users'),
-   ('Creative scoring','Learn which creatives work for which audiences.','brush'),
    ('Continuous learning','Models update as fresh campaign data arrives.','cpu')]),
-  dict(type='steps', ey='The loop', h2='Predict, bid, learn.', items=[
-   ('Collect','Gather contextual and campaign signals for each bid request.'),('Predict','Score event odds, value and risk.'),
-   ('Bid','Set a price that matches the predicted value.'),('Learn','Feed results back to improve the next prediction.')]),
   dict(type='faq', ey='Questions', h2='ML FAQ.', items=[
    ('Do the models need my data?','They work best with your conversion events from your MMP. Contextual signals work without them.'),
    ('How long do models take to learn?','Early signals usually appear within the first days of a campaign; performance improves as events accumulate.')])],
@@ -172,9 +136,6 @@ dict(file='creative-technology.html', title='Creative technology', desc='Dynamic
    ('Continuous testing','Run A/B and multi-variant tests without manual rotation.','trend'),
    ('Rich formats','Video, playable, native and high-impact units.','screen'),
    ('Brand consistency','Templates keep every variant on brand.','brush')]),
-  dict(type='steps', ey='How it works', h2='Make, test, learn, repeat.', items=[
-   ('Brief','Share goals, brand assets and products.'),('Build','We create templates and first variants.'),
-   ('Test','Variants compete on live traffic.'),('Refine','Winning ideas inform the next round.')]),
   dict(type='faq', ey='Questions', h2='Creative FAQ.', items=[
    ('Do you produce creatives?','Yes, through 3dot14 Studio, or we can work with your agency\'s assets.'),
    ('Which formats do you support?','Static, video, playable, native and rich-media, depending on inventory.')])],
@@ -191,7 +152,7 @@ dict(file='about.html', title='About us', desc='3dot14 builds Radian, a programm
    ('Transparency','You should always know where your budget went and why.','bars'),
    ('Partnership','Our team works alongside yours, from brief to optimisation.','users'),
    ('Local depth','We know the markets we work in and the users in them.','globe')]),
-  dict(type='stats', ey='At a glance', h2='3dot14 in numbers.', items=[('4','regions: India, SEA, MENA, LATAM'),('40+','major ad exchanges'),('350+','events daily for Amazon'),('25.8%','lower CPDAU for MPL')], note='Replace with approved company figures before launch.'),
+  dict(type='stats', ey='At a glance', h2='3dot14 in numbers.', items=[('4','regions: India, SEA, MENA, LATAM'),('40+','major ad exchanges')]),
   dict(type='list', ey='Clients', h2='Trusted by growing brands.', items=[
    ('Amazon','E-commerce','350+ events daily with our UA campaign.','Read the story','case-studies.html#amazon'),
    ('MPL','Gaming','25.8% lower cost per daily active user.','Read the story','case-studies.html#mpl'),
@@ -202,7 +163,6 @@ dict(file='our-approach.html', title='Our approach', desc='How 3dot14 plans, run
  crumb=('Company','Our Approach'), h1='Value-led, transparent, <em>hands-on.</em>',
  lede='Every campaign starts with the outcome that matters to your business and ends with a clear account of what worked, what didn\'t and what we changed.',
  cta='Start a conversation', cta2=('See the process','#process'),
- widget=W('How we work', [('Define',['Goal','Audience','Markets'],[0,1]), ('Design',['Supply','Signals','Formats'],[0,1,2]), ('Run',['Launch','Optimise','Report'],[1])], 'Measured growth'),
  sections=[
   dict(type='steps', id='process', ey='Process', h2='Define. Design. Activate. Optimise.', items=[
    ('Define','Clarify objective, audience, market and how we\'ll measure success.'),('Design','Shape targeting, supply, deal types and creatives around the brief.'),
@@ -211,9 +171,7 @@ dict(file='our-approach.html', title='Our approach', desc='How 3dot14 plans, run
    ('Outcome first','We agree the event that matters before we spend a rupee, dollar or rupiah.','flag'),
    ('No black boxes','Reporting shows sources, costs and results clearly.','bars'),
    ('Quality traffic','Fraud filtering and brand safety are on by default.','shield'),
-   ('Real people','A named team works on your account.','users'),
-   ('Test and learn','Budgets move toward what the data proves.','trend'),
-   ('Long-term view','We care about users who stay, not just installs.','target')])],
+   ('Real people','A named team works on your account.','users')])],
  cta_h2='Bring us the goal. <em>We\'ll show you how we\'d approach it.</em>'),
 
 dict(file='careers.html', title='Careers', desc='Join 3dot14 and help build Radian, our programmatic mobile DSP.',
@@ -242,9 +200,7 @@ dict(file='contact.html', title='Contact us', desc='Talk to 3dot14 about adverti
    ('Advertisers','Plan a campaign or ask about Radian.','target','<a class="glink" href="#start" data-lead>Plan a campaign <span aria-hidden="true">→</span></a>'),
    ('Publishers','Grow yield from your inventory.','coin','<a class="glink" href="mailto:info@3dot14.co?subject=Publisher%20enquiry">Email the yield team <span aria-hidden="true">→</span></a>'),
    ('Partnerships','Exchanges, data and technology partners.','globe','<a class="glink" href="mailto:info@3dot14.co?subject=Partnership%20enquiry">Email partnerships <span aria-hidden="true">→</span></a>'),
-   ('Careers','Join the team.','users','<a class="glink" href="careers.html">See open roles <span aria-hidden="true">→</span></a>'),
-   ('Press','Media and speaking requests.','book','<a class="glink" href="mailto:info@3dot14.co?subject=Press%20enquiry">Email press <span aria-hidden="true">→</span></a>'),
-   ('General','Anything else.','mail','<a class="glink" href="mailto:info@3dot14.co">info@3dot14.co <span aria-hidden="true">→</span></a>')]),
+   ('Careers','Join the team.','users','<a class="glink" href="careers.html">See open roles <span aria-hidden="true">→</span></a>')]),
   dict(type='list', ey='Where we work', h2='Our markets.', items=[
    ('India','Region','Campaigns and client teams for India.'),('Southeast Asia','Region','Campaigns and client teams for Southeast Asia.'),
    ('MENA','Region','Campaigns across the Middle East and North Africa.'),('LATAM','Region','Campaigns across Latin America.')])],
@@ -284,16 +240,12 @@ dict(file='studio.html', title='Studio', desc='3dot14 Studio produces ad creativ
  crumb=('Resources','Studio'), h1='Creatives made <em>to be tested.</em>',
  lede='3dot14 Studio designs static, video, playable and rich-media ads built to run, test and improve inside your campaigns.',
  cta='Brief the Studio', cta2=('Creative technology','creative-technology.html'),
- widget=W('Studio pipeline', [('Brief',['Goal','Audience','Brand'],[0,1]), ('Make',['Static','Video','Playable'],[0,1]), ('Test',['Round 1','Round 2'],[0])], 'Winning creative'),
  sections=[
   dict(type='cards', ey='What we make', h2='Formats for every placement.', items=[
    ('Static and native','Clean, on-brand units sized for every placement.','layout'),
    ('Video','Short-form video built for the first three seconds.','screen'),
    ('Playable','Interactive ads that let users try before they install.','gamepad'),
-   ('Rich media','High-impact units for launches and big moments.','spark')]),
-  dict(type='steps', ey='How Studio works', h2='Brief to results.', items=[
-   ('Brief','Tell us the goal, audience and brand rules.'),('Concepts','We propose ideas and first drafts.'),
-   ('Produce','Final variants are built for each format.'),('Test','Variants run and the data picks the winners.')])],
+   ('Rich media','High-impact units for launches and big moments.','spark')])],
  cta_h2='Have a launch coming up? <em>Brief the Studio.</em>'),
 
 dict(file='blog.html', title='Blog', desc='Notes on programmatic advertising, mobile growth and machine learning from the 3dot14 team.',

@@ -296,9 +296,6 @@ section{position:relative}
 .t2{background:#FFF0E6;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:18% 14%}
 .t2 i{border-radius:6px;background:#F26B1D}.t2 i:nth-child(2){background:#1D5FD1}.t2 i:nth-child(3){background:#0B1220}
 .t3{background:#EEF3FC}.t3 i{position:absolute;left:12%;right:12%;bottom:14%;height:22%;border-radius:6px;background:#1D5FD1}
-.sw{flex:none;width:46px;height:28px;border-radius:999px;border:0;background:#CFD8E8;position:relative;cursor:pointer;transition:background .2s}
-.sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(11,18,32,.3);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-.sw.on{background:var(--orange)}.sw.on i{transform:translateX(18px)}
 .rv{display:grid;grid-template-columns:auto 1fr;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .rv dt,.rv dd{margin:0;padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px}
 .rv dt{color:var(--muted);background:#F7F9FC}
@@ -605,7 +602,6 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .big2 div{font-size:13px;color:var(--muted)}
 .big2 b{display:block;font:700 34px var(--display);letter-spacing:-.02em;color:var(--text)}
 .big2 b.o{color:var(--orange)}
-.swl{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--text);cursor:pointer;background:none;border:0;font-family:inherit;padding:0}
 .ovl{position:absolute;font-size:12px;font-weight:600;color:var(--text);pointer-events:none;white-space:nowrap}
 .ovl small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
 .dco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 20px 18px;border-top:1px solid var(--line)}
@@ -621,64 +617,14 @@ footer{border-top:1px solid var(--line);padding:72px 0 32px}
 .pt small{display:block;font:11px var(--mono);color:var(--dim);margin-top:4px}
 .pt .bd{position:absolute;top:-8px;right:8px;background:var(--orange);color:#0B1220;font:600 10.5px 'PP Mori','Hanken Grotesk',system-ui,sans-serif;padding:2px 7px;border-radius:999px;opacity:0;transition:opacity .3s}
 .pt.on .bd{opacity:1}
-.segr{display:flex;background:#EEF2F8;border-radius:10px;padding:3px;gap:2px}
-.segr button{background:none;border:0;border-radius:8px;font:500 13px 'PP Mori','Hanken Grotesk',system-ui,sans-serif;color:var(--muted);padding:0 12px;min-height:34px;cursor:pointer;transition:.2s}
-.segr button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(11,18,32,.08),0 2px 8px rgba(11,18,32,.06)}
-/* ROAS engine */
-.eng{background:#F6F8FC;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:104px 0}
-.esh{display:flex;flex-direction:column;gap:14px;max-width:780px;margin-bottom:40px}
-.esh .ey{font:500 12.5px var(--mono);color:var(--orange)}
-.esh h2{font-size:clamp(34px,4.2vw,54px);line-height:1.04;font-weight:700}
-.esh p{font-size:18px;line-height:1.6;color:var(--muted)}
-.loopc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
-.loopc .cv{height:380px}
-.lpane+.lpane{border-left:1px solid var(--line)}
-.chev{display:flex;align-items:center;justify-content:center;color:#CFD8E8}
-.chev svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.lcap{font-size:13.5px;color:var(--muted);padding:0 22px 18px}
-.tl{display:flex;align-items:center;gap:16px;padding:14px 20px;border-top:1px solid var(--line);background:rgba(255,255,255,.8);flex-wrap:wrap}
-.play{width:42px;height:42px;border-radius:50%;border:0;background:#0B1220;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .2s}
-.play:hover{transform:scale(1.06)}
-.play svg{width:16px;height:16px;fill:currentColor}
-.tl input[type=range]{flex:1;min-width:160px}
-.tlab{font:12.5px var(--mono);color:var(--muted);min-width:250px;text-align:right}
-.tlab b{color:var(--text);font-weight:500}.tlab .o{color:#C2500F;font-weight:500}
-.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-.stg{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .35s,box-shadow .35s,transform .35s}
-.stg.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 24px 44px -28px rgba(242,107,29,.55);transform:translateY(-3px)}
-.stg .sbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
-.stg .dots{display:flex;gap:5px}.stg .dots i{width:8px;height:8px;border-radius:50%;background:#DCE3EE}
-.stg.on .dots i:first-child{background:var(--orange)}
-.stg .cv{height:170px}
-.stg .sb{padding:16px 18px 20px}
-.stg .ph{font:500 12px var(--mono);color:var(--dim)}
-.stg.on .ph{color:var(--orange)}
-.stg h3{font-size:19px;margin:4px 0 6px}
-.stg p{font-size:14px;line-height:1.55;color:var(--muted)}
-.stg .live{display:none;font-size:12px;font-weight:600;color:#C2500F;margin-top:10px}
-.stg.on .live{display:block}
-.elead{font-size:16px;color:var(--muted);margin:36px 0 0;max-width:720px}
-@media (max-width:1020px){.loopc{grid-template-columns:minmax(0,1fr)}.lpane+.lpane{border-left:0;border-top:1px solid var(--line)}.loopc .cv{height:330px}.stages{grid-template-columns:minmax(0,1fr)}.tlab{min-width:0;text-align:left;flex-basis:100%}}
 @media (max-width:1020px){.rh .wrap,.frow,.frow.flip{grid-template-columns:minmax(0,1fr)}.frow.flip .rtx{order:0}.rh .wrap{min-height:0}}
 @media (max-width:640px){#hcv{height:350px!important}.rh .ctop .tag{display:none}.ovl small{display:none}.dco{grid-template-columns:1fr 1fr}.kp{gap:16px}.big2 b{font-size:28px}.frow{padding:48px 0;gap:28px}}
 
-.pin{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2px solid var(--orange);background:#fff;color:#C2500F;font:600 11px var(--mono);display:grid;place-items:center;cursor:pointer;z-index:2;padding:0;animation:pinp 2.6s infinite;transition:background .2s,color .2s,scale .2s}
-.pin:hover{scale:1.15}.pin.on{background:var(--orange);color:#fff;animation:none;box-shadow:0 0 0 6px rgba(242,107,29,.18)}
-.pin[hidden]{display:none}
-@keyframes pinp{0%{box-shadow:0 0 0 0 rgba(242,107,29,.4)}70%{box-shadow:0 0 0 10px rgba(242,107,29,0)}100%{box-shadow:0 0 0 0 rgba(242,107,29,0)}}
-.ipop{position:absolute;width:min(290px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 48px -22px rgba(11,18,32,.38),0 6px 14px -8px rgba(11,18,32,.12);padding:12px 14px;opacity:0;transform:translateY(6px);transition:opacity .22s,transform .22s;pointer-events:none;z-index:4}
-.ipop.on{opacity:1;transform:none;pointer-events:auto}
-.ipop .e{font:11px var(--mono);color:var(--dim);padding-right:24px}
-.ipop b{display:block;font:600 15px var(--display);letter-spacing:-.01em;margin:4px 0 3px;line-height:1.25}
-.ipop p{font-size:13px;color:var(--muted);line-height:1.5}
-.ipop .you{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2);font-size:13px;color:var(--text);line-height:1.5}
-.ipop .you .h{font:600 10.5px var(--mono);color:var(--orange);display:block;margin-bottom:3px;letter-spacing:.02em;text-transform:uppercase}
-.ipop .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer;font-size:16px;line-height:1}
-.ipop .x:hover{background:#F1F4FA;color:var(--text)}
-.pinhint{font:11.5px var(--mono);color:var(--orange)}
 body{overflow-anchor:none}
-@media (max-width:640px){.ctop .pinhint{display:none}}
-@media (max-width:1020px){.ipop{position:relative;left:auto!important;top:auto!important;width:auto;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;display:none;transform:none}.ipop.on{display:block}}
+.rlink{padding:8px 0 24px}
+.rlink p{font-size:17px;line-height:1.6;color:var(--muted);max-width:760px;margin:0}
+.rlink a{color:var(--text);font-weight:600;white-space:nowrap}
+.rlink a .ar{color:var(--orange)}
 </style>
 <!-- glass-orbit theme: start (shared across all 5 pages; edit in one place and re-inject) -->
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -775,20 +721,6 @@ window.GO = {
 <style id="go-page">
 /* retargeting page: Glass Orbit adjustments for this page's own components */
 
-/* sections: let the aura show through (engine band was a pale #F6F8FC panel) */
-.eng{background:transparent}
-
-/* M8 fix: theme's `.card>*{position:relative}` would pull the pin popups (inserted as card children) into the flow; keep them absolute on desktop */
-.card>.ipop{position:absolute;z-index:4}
-@media (max-width:1020px){.card>.ipop{position:relative}}
-
-/* M8 chamfer frame for the three stage panels (header bar + live chart) */
-.stg{--k:18px;position:relative;border:0;border-radius:0;box-shadow:none;padding:1px;overflow:visible;background:linear-gradient(135deg,rgba(59,140,242,.7),rgba(207,216,232,.9) 35%,rgba(207,216,232,.9) 65%,rgba(242,107,29,.7));
- clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k));transition:background .35s,transform .35s}
-.stg::before{content:"";position:absolute;inset:1px;background:rgba(255,255,255,.93);clip-path:polygon(calc(var(--k) - .5px) 0,100% 0,100% calc(100% - var(--k) + .5px),calc(100% - var(--k) + .5px) 100%,0 100%,0 calc(var(--k) - .5px))}
-.stg>*{position:relative;z-index:1}
-.stg>.sbar{padding-left:24px;border-bottom-color:rgba(11,18,32,.06)}
-.stg.on{box-shadow:none;background:linear-gradient(135deg,var(--orange),rgba(242,107,29,.55) 50%,var(--orange))}
 </style>
 </head>
 <body>
@@ -883,8 +815,8 @@ window.GO = {
       <p class="lede">Drive incremental conversions and revenue from existing and first-time users by leveraging our deep learning technology</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#start" class="btn btn-o" data-lead>Get Started <span class="ar">→</span></a><a href="#how" class="btn btn-g">See how it works</a></div>
     </div>
-    <div class="card reveal" role="region" aria-label="Interactive retargeting loop">
-      <div class="ctop"><span class="t"><i></i>Radian · user loop</span><span class="tag">click a grey user to win it back</span></div>
+    <div class="card reveal" role="region" aria-label="Retargeting loop">
+      <div class="ctop"><span class="t"><i></i>Radian · user loop</span></div>
       <div class="cv" id="hcv" style="height:420px"><canvas id="hc" aria-hidden="true"></canvas><div class="utip" id="htip"></div></div>
       <div class="cfoot"><div class="kp"><div><b id="kAct">0%</b>active</div><div><b id="kRisk">0</b>at risk</div><div><b id="kDor">0</b>dormant</div><div><b id="kWon" class="o">0</b>re-engaged</div></div><span class="note">Simulated · 1 second ≈ 1 day</span></div>
     </div>
@@ -900,10 +832,10 @@ window.GO = {
       <div class="big2"><div><b id="cRate">0%</b>of carts completed</div><div><b id="cBack" class="o">0</b>won back by retargeting</div></div>
     </div>
     <div class="card reveal">
-      <div class="ctop"><span class="t"><i></i>Cart recovery</span><button class="swl" id="cSw" aria-pressed="true">Retargeting <span class="sw on"><i></i></span></button></div>
+      <div class="ctop"><span class="t"><i></i>Cart recovery</span></div>
       <div class="cv" id="ccv" style="height:360px"><canvas id="cc" aria-hidden="true"></canvas>
         <div class="ovl" id="oCart">Added to cart</div><div class="ovl" id="oChk">Checkout</div><div class="ovl" id="oBuy">Purchased</div><div class="ovl" id="oAb">Abandoned</div><div class="ovl" id="oAd" style="color:#C2500F">Retargeting ad<small>products they looked at</small></div></div>
-      <div class="cfoot"><span class="note">Illustrative flow · switch retargeting off to compare</span><span class="pinhint">tap ① ② ③ for the advertiser view</span></div>
+      <div class="cfoot"><span class="note">Illustrative</span></div>
     </div>
   </section>
 
@@ -915,7 +847,7 @@ window.GO = {
       <div class="big2"><div><b id="rLift" class="o">+0%</b>revenue in week <span id="rWk">12</span></div></div>
     </div>
     <div class="card reveal">
-      <div class="ctop"><span class="t"><i></i>Revenue · with vs without Radian</span><span class="pinhint">tap ① ② ③ for the advertiser view</span></div>
+      <div class="ctop"><span class="t"><i></i>Revenue · with vs without Radian</span></div>
       <div class="cv" id="rcv" style="height:280px"><canvas id="rc" aria-hidden="true"></canvas></div>
       <div class="dco" id="dco"></div>
     </div>
@@ -929,9 +861,9 @@ window.GO = {
       <div class="big2"><div><b id="lLift" class="o">+0%</b>LTV vs average path</div><div><b id="lPath" style="font-size:18px;line-height:1.3;padding-top:10px">—</b>best combination</div></div>
     </div>
     <div class="card reveal">
-      <div class="ctop"><span class="t"><i></i>Exchange × app × creative</span><span class="tag">hover a node</span></div>
+      <div class="ctop"><span class="t"><i></i>Exchange × app × creative</span></div>
       <div class="cv" id="lcv" style="height:360px"><canvas id="lc" aria-hidden="true"></canvas></div>
-      <div class="cfoot"><span class="note">Illustrative · Radian scores every combination and shifts spend to the best ones</span><span class="pinhint">tap ① ② for the advertiser view</span></div>
+      <div class="cfoot"><span class="note">Illustrative</span></div>
     </div>
   </section>
 
@@ -943,38 +875,15 @@ window.GO = {
       <div class="big2"><div><b id="uD30" class="o">0%</b>day-30 retention</div><div><b id="uStk">0%</b>DAU / MAU</div></div>
     </div>
     <div class="card reveal">
-      <div class="ctop"><span class="t"><i></i>Retention · days 0–30</span><div class="segr" id="freq" role="radiogroup" aria-label="Re-engagement frequency"><button role="radio" aria-checked="false">Light</button><button class="on" role="radio" aria-checked="true">Balanced</button><button role="radio" aria-checked="false">Aggressive</button></div></div>
+      <div class="ctop"><span class="t"><i></i>Retention · days 0–30</span></div>
       <div class="cv" id="ucv" style="height:300px"><canvas id="uc" aria-hidden="true"></canvas></div>
-      <div class="cfoot"><span class="note">Illustrative · orange ticks are re-engagement touches</span><span class="pinhint">tap ① ② ③ for the advertiser view</span></div>
+      <div class="cfoot"><span class="note">Illustrative · orange ticks are re-engagement touches</span></div>
     </div>
   </section>
 </div>
 
-<section class="eng" id="engine">
-  <div class="wrap">
-    <div class="esh reveal"><span class="ey">Under the hood</span><h2>Radian ROAS Engine</h2><p>Radian machine learning models continue to evolve over time and improve performance using first-party data and data from live marketing campaigns</p></div>
-    <div class="card reveal">
-      <div class="ctop"><span class="t"><i></i>The learning loop</span><span class="tag"><span class="pinhint">drag the dot · tap a station</span> &nbsp; <span id="mver">model v1.00</span></span></div>
-      <div class="loopc">
-        <div class="lpane"><div class="cv" id="lpcv"><canvas id="lpc" aria-hidden="true"></canvas></div></div>
-        <div class="lpane"><div class="cv" id="occv"><canvas id="occ" aria-hidden="true"></canvas></div><p class="lcap">As more data is accumulated, the model evolves to optimise performance</p></div>
-      </div>
-      <div class="tl">
-        <button class="play" id="engPlay" aria-label="Pause"><svg viewBox="0 0 24 24" id="engIco"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-        <input type="range" id="engDay" min="0" max="60" step="0.1" value="0" aria-label="Campaign day">
-        <span class="tlab" id="engLab">Day <b>0</b> · optimising for <span class="o">installs</span></span>
-      </div>
-    </div>
-    <p class="elead reveal">Our machine learning models are constantly evolving to achieve better results at lower costs</p>
-    <div class="stages">
-      <article class="stg reveal" id="stg0"><div class="sbar"><span class="dots"><i></i><i></i><i></i></span><span>eCPI trend</span></div><div class="cv" id="s0v"><canvas id="s0c" aria-hidden="true"></canvas></div>
-        <div class="sb"><span class="ph">Stage 1 · days 0–20</span><h3>Install Optimization</h3><p>After a campaign launch, CPI gradually decreases and eventually remains stable near the target CPI set by the customer</p><span class="live">Drag the target CPI line to set your own</span></div></article>
-      <article class="stg reveal" id="stg1"><div class="sbar"><span class="dots"><i></i><i></i><i></i></span><span>Action per install trend</span></div><div class="cv" id="s1v"><canvas id="s1c" aria-hidden="true"></canvas></div>
-        <div class="sb"><span class="ph">Stage 2 · days 20–40</span><h3>Action Optimization</h3><p>As the campaign progresses, the conversion rate for customer’s target action gradually increases</p><span class="live">Radian is now optimising for actions</span></div></article>
-      <article class="stg reveal" id="stg2"><div class="sbar"><span class="dots"><i></i><i></i><i></i></span><span>Amount of purchase per purchaser</span></div><div class="cv" id="s2v"><canvas id="s2c" aria-hidden="true"></canvas></div>
-        <div class="sb"><span class="ph">Stage 3 · days 40–60</span><h3>ROAS Optimization</h3><p>As the campaign progresses, the average amount of purchases for one purchaser gradually increases</p><span class="live">Radian is now optimising for ROAS</span></div></article>
-    </div>
-  </div>
+<section class="rlink" id="engine">
+  <div class="wrap reveal"><p>All four run on the Radian ROAS Engine, which moves from installs to actions to ROAS as it learns. <a href="index.html#roas">See how it works <span class="ar">→</span></a></p></div>
 </section>
 
 <section style="padding:40px 0 112px" id="start">
@@ -1200,7 +1109,6 @@ function cDrop(t){ const P = CP(); return [bz(P.chk[0], P.chk[0]-10, P.bin[0]-10
 function cLoop(t){ const P = CP(); return [bz(P.bin[0]+14, CCW*.66, CCW*.64, P.buyO[0], t), bz(P.bin[1], P.bin[1]+6, P.buyO[1]+110, P.buyO[1]+6, t)]; }
 function placeC(){ const P = CP(), pos = (id,x,y,al='left') => { const el = $('#'+id); el.style.left = x+'px'; el.style.top = y+'px'; el.style.transform = al==='center' ? 'translate(-50%,0)' : al==='right' ? 'translate(-100%,0)' : 'none'; };
   pos('oCart', 16, CCH-34); pos('oChk', P.chk[0], P.chk[1]-48, 'center'); pos('oBuy', CCW-16, CCH-34, 'right'); pos('oAb', P.bin[0], P.bin[1]+12, 'center'); const [lx,ly] = cLoop(.55); pos('oAd', lx+12, ly-8); }
-$('#cSw').addEventListener('click', e => { retarget = !retarget; const b = e.currentTarget; b.setAttribute('aria-pressed', retarget); b.querySelector('.sw').classList.toggle('on', retarget); $('#oAd').style.opacity = retarget ? 1 : .35; carts = bought = wonBack = 0; });
 function strokePath(fn, col, w, dash){ cx.strokeStyle = col; cx.lineWidth = w; if (dash) cx.setLineDash(dash); cx.beginPath(); for (let k=0;k<=40;k++){ const [x,y] = fn(k/40); k?cx.lineTo(x,y):cx.moveTo(x,y); } cx.stroke(); if (dash) cx.setLineDash([]); }
 function drawCart(){
   const P = CP(); cx.clearRect(0,0,CCW,CCH);
@@ -1221,15 +1129,12 @@ function drawCart(){
     else if (q.ph===3){ q.t += .012; p = cLoop(q.t); col = '#F26B1D'; if (q.t >= 1){ q.t = 0; q.ph = 4; bought++; wonBack++; } }
     else if (q.ph===2 || q.ph===4){ q.t += .013; p = q.t < .12 && q.ph===2 ? [P.chk[0]+18 + (P.buyO[0]-P.chk[0]-18)*q.t/.12, P.chk[1]] : cRight(q.j, q.ph===2 ? Math.max(0,(q.t-.12)/.88) : q.t); col = q.back ? '#F26B1D' : '#0B1220'; if (q.t >= 1){ cq.splice(k,1); continue; } }
     cx.globalAlpha = al; cx.fillStyle = col; cx.beginPath(); cx.arc(p[0], p[1], r, 0, 6.283); cx.fill(); cx.globalAlpha = 1; }
-  pinCart.xy = [[P.bin[0]-46, P.bin[1]-1], cLoop(.3), [P.buyO[0]+6, P.buyO[1]-26]]; syncPins(pinCart);
   if (frame % 15 === 0 && carts > 20){ $('#cRate').textContent = Math.round(bought/carts*100)+'%'; $('#cBack').textContent = fmt(wonBack); }
 }
 
 /* ---- 3. INCREMENTAL REVENUE ---- */
-const rc = $('#rc'), rcv = $('#rcv'); let rx, RW, RH, rMouse = null, rT = 0; visIO.observe(rc);
+const rc = $('#rc'); let rx, RW, RH, rT = 0; visIO.observe(rc);
 const WKS = 13, base = [...Array(WKS)].map((_,w) => 100 + w*5 + Math.sin(w*1.3)*4), lift = w => .22*(1-Math.exp(-w/3.2)), withR = base.map((v,w) => v*(1+lift(w)));
-rcv.addEventListener('pointermove', e => { const r = rcv.getBoundingClientRect(); rMouse = [e.clientX-r.left, e.clientY-r.top]; });
-rcv.addEventListener('pointerleave', () => { rMouse = null; });
 function drawRev(){
   rT++; rx.clearRect(0,0,RW,RH);
   const pl = 44, pr = 20, pt = 22, pb = 34, mx = Math.max(...withR)*1.06, mn = 80;
@@ -1245,37 +1150,26 @@ function drawRev(){
   rx.strokeStyle = '#F26B1D'; rx.lineWidth = 2.6; rx.beginPath(); A.forEach(([x,y],k) => k?rx.lineTo(x,y):rx.moveTo(x,y)); rx.stroke();
   rx.textAlign = 'left'; rx.font = '600 12px "PP Mori", "Hanken Grotesk", sans-serif'; rx.fillStyle = '#C2500F'; rx.fillText('With Radian', pl, 14); rx.fillStyle = '#1D5FD1'; rx.fillText('Without', pl+96, 14);
   if (p >= 1){ const mid = Math.round(WKS*.55); rx.fillStyle = '#C2500F'; rx.font = '600 12px "PP Mori", "Hanken Grotesk", sans-serif'; rx.textAlign='center'; rx.fillText('incremental revenue', X(mid+1), (Y(withR[mid+1])+Y(base[mid+1]))/2+4); }
-  pinRev.xy = p >= 1 ? [1,6,12].map(w => [X(w), Y(withR[w]) - 2]) : [null,null,null]; syncPins(pinRev);
-  let wk = WKS-1;
-  if (rMouse && p >= 1 && rMouse[0] > pl && rMouse[0] < RW-pr){ wk = Math.round((rMouse[0]-pl)/(RW-pl-pr)*(WKS-1)); const x = X(wk);
-    rx.strokeStyle = 'rgba(11,18,32,.35)'; rx.lineWidth = 1; rx.beginPath(); rx.moveTo(x,pt); rx.lineTo(x,RH-pb); rx.stroke();
-    [[withR[wk],'#F26B1D'],[base[wk],'#1D5FD1']].forEach(([v,c]) => { rx.fillStyle = '#fff'; rx.strokeStyle = c; rx.lineWidth = 2; rx.beginPath(); rx.arc(x,Y(v),4.5,0,6.283); rx.fill(); rx.stroke(); }); }
+  const wk = WKS-1;
   if (rT % 6 === 0){ $('#rLift').textContent = '+' + Math.round(lift(wk)*100*Math.min(1,e*1.0001)) + '%'; $('#rWk').textContent = wk; }
 }
 // DCO tiles
 const PRODS = [['Sneakers','<path d="M3 16.5h18v1.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 16.5 4 9l4 1.5 2.5-3 4.5 5 5 1.5a1 1 0 0 1 1 1v1.5"/>'],['Headphones','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>'],['Smartwatch','<rect x="6.5" y="6.5" width="11" height="11" rx="3"/><path d="M9 6.5 9.5 3h5l.5 3.5M9 17.5l.5 3.5h5l.5-3.5M12 9.5V12l1.5 1.5"/>'],['Backpack','<path d="M6 9a6 6 0 0 1 12 0v10a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19z"/><path d="M9 4.5V3.5h6v1M9 13h6v3H9z"/>']];
 $('#dco').innerHTML = PRODS.map(([n,ic]) => `<div class="pt"><span class="bd">In the ad</span><div class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></div><b>${n}</b><div class="pb"><i style="width:30%"></i></div><small>p(buy) <span>0.30</span></small></div>`).join('');
-function dcoTick(){ const ps = PRODS.map(() => .12 + Math.random()*.7), best = ps.indexOf(Math.max(...ps));
+function dcoTick(){ const ps = [.78,.41,.56,.24], best = ps.indexOf(Math.max(...ps));
   $$('#dco .pt').forEach((el,i) => { el.classList.toggle('on', i===best); el.querySelector('.pb i').style.width = (ps[i]*100)+'%'; el.querySelector('small span').textContent = ps[i].toFixed(2); }); }
-dcoTick(); if (!RM) setInterval(() => { if (seen(rc)) dcoTick(); }, 2200);
+dcoTick();
 
 /* ---- 4. LTV PATHS ---- */
-const lc = $('#lc'), lcv = $('#lcv'); let lx, LW, LH, lMouse = null, lPick = null, lAuto = 0, lAnim = 0; visIO.observe(lc);
+const lc = $('#lc'); let lx, LW, LH; visIO.observe(lc);
 const COLS = [['Exchanges',['ex_01','ex_07','ex_12','ex_23','ex_31']],['Apps',['Puzzle','Fintech','News','Social','Video']],['Creatives',['Video','Playable','Banner','Native']]];
 const score = (a,b,c) => { const h = Math.sin((a+1)*12.9898 + (b+1)*78.233 + (c+1)*37.719)*43758.5453; return .45 + (h - Math.floor(h))*.5; };
 const combos = []; for (let a=0;a<5;a++) for (let b=0;b<5;b++) for (let c=0;c<4;c++) combos.push([a,b,c,score(a,b,c)]); combos.sort((p,q) => q[3]-p[3]);
-const avg = combos.reduce((s,c) => s+c[3], 0)/combos.length; let curC = combos[0], shownS = avg;
+const avg = combos.reduce((s,c) => s+c[3], 0)/combos.length; const curC = combos[0]; let shownS = avg;
 const NX = k => LW*(.07 + k*.2), NY = (k,i) => { const n = COLS[k][1].length; return LH*.16 + i*(LH*.72)/(n-1); };
-lcv.addEventListener('pointermove', e => { const r = lcv.getBoundingClientRect(); lMouse = [e.clientX-r.left, e.clientY-r.top]; });
-lcv.addEventListener('pointerleave', () => { lMouse = null; lPick = null; });
 function drawLtv(){
   lx.clearRect(0,0,LW,LH);
-  // hover pick
-  let hov = null; if (lMouse) COLS.forEach((col,k) => col[1].forEach((_,i) => { if (Math.hypot(NX(k)-lMouse[0], NY(k,i)-lMouse[1]) < 16) hov = [k,i]; }));
-  lcv.style.cursor = hov ? 'pointer' : 'default';
-  if (hov){ const c = combos.find(c => c[hov[0]] === hov[1]); if (c !== curC){ curC = c; lAnim = 0; } }
-  else if (!lMouse && ++lAuto % 150 === 0){ curC = combos[(combos.indexOf(curC)+1) % 6]; lAnim = 0; }
-  lAnim++;
+  const hov = null;
   // all links faint
   lx.lineWidth = 1; lx.strokeStyle = 'rgba(11,18,32,.08)';
   for (let k=0;k<2;k++) COLS[k][1].forEach((_,i) => COLS[k+1][1].forEach((_,j) => { lx.beginPath(); lx.moveTo(NX(k),NY(k,i)); lx.bezierCurveTo((NX(k)+NX(k+1))/2,NY(k,i),(NX(k)+NX(k+1))/2,NY(k+1,j),NX(k+1),NY(k+1,j)); lx.stroke(); }));
@@ -1298,17 +1192,15 @@ function drawLtv(){
   const curve = (s, col, dash, w) => { lx.strokeStyle = col; lx.lineWidth = w; if (dash) lx.setLineDash(dash); lx.beginPath(); for (let k=0;k<=30;k++){ const t = k/30, v = s*(1-Math.exp(-3*t)), x = c0 + t*(c1-c0), y = t1 - v*(t1-t0); k?lx.lineTo(x,y):lx.moveTo(x,y); } lx.stroke(); lx.setLineDash([]); };
   curve(avg, '#8A94A8', [4,4], 1.4); curve(shownS, '#F26B1D', null, 2.4);
   lx.fillStyle = '#8A94A8'; lx.font = INTER; lx.fillText('average path', c0, t1+16); lx.textAlign = 'right'; lx.fillStyle = '#C2500F'; lx.fillText('this path', c1, t1 - shownS*(t1-t0)*.95 - 8);
-  pinLtv.xy = [[c0 + .78*(c1-c0), t1 - shownS*(1-Math.exp(-3*.78))*(t1-t0)], [c0 + .92*(c1-c0), t1 - avg*(1-Math.exp(-3*.92))*(t1-t0)]]; syncPins(pinLtv);
   if (frame % 8 === 0){ $('#lLift').textContent = '+' + Math.round((shownS/avg-1)*100) + '%'; $('#lPath').textContent = `${COLS[0][1][curC[0]]} · ${COLS[1][1][curC[1]]} · ${COLS[2][1][curC[2]]}`; }
 }
 
 /* ---- 5. CHURN / RETENTION ---- */
-const uc = $('#uc'); let ux, UW, UH, freq = 1, uT = 0; visIO.observe(uc);
+const uc = $('#uc'); let ux, UW, UH, uT = 0; const freq = 1; visIO.observe(uc);
 const DAYS = 31, baseR = [...Array(DAYS)].map((_,d) => d===0 ? 1 : .17 + .83*Math.exp(-d/4.2));
 const TOUCH = [[7,14,21,28],[2,5,9,14,20,26],[2,4,6,8,10,12,14,16,18,20,22,24,26,28]], AMP = [.07,.065,.045];
 const target = f => baseR.map((v,d) => { if (!d) return 1; let add = 0; TOUCH[f].forEach(t => { if (t <= d) add += AMP[f]*Math.exp(-(d-t)/9); }); return Math.min(.95, v + add*(1-v)*2.2); });
-let curR = target(1).slice(), tgtR = curR.slice();
-$$('#freq button').forEach((b,i) => b.addEventListener('click', () => { freq = i; tgtR = target(i); $$('#freq button').forEach((x,j) => { x.classList.toggle('on', j===i); x.setAttribute('aria-checked', j===i); }); }));
+let curR = target(freq).slice(); const tgtR = curR.slice();
 function drawChurn(){
   uT++; ux.clearRect(0,0,UW,UH); curR = curR.map((v,d) => v + (tgtR[d]-v)*.08);
   const pl = 46, pr = 18, pt = 22, pb = 40, X = d => pl + d/30*(UW-pl-pr), Y = v => pt + (1-v)*(UH-pt-pb);
@@ -1323,219 +1215,15 @@ function drawChurn(){
   line(baseR, '#8A94A8', 1.6, [5,5]); line(curR, '#F26B1D', 2.6);
   TOUCH[freq].forEach(t => { if (t <= last){ ux.strokeStyle = '#F26B1D'; ux.lineWidth = 2; ux.beginPath(); ux.moveTo(X(t), UH-pb+2); ux.lineTo(X(t), UH-pb-6); ux.stroke(); } });
   ux.textAlign = 'left'; ux.font = '600 12px "PP Mori", "Hanken Grotesk", sans-serif'; ux.fillStyle = '#C2500F'; ux.fillText('With re-engagement', pl+8, pt+12); ux.fillStyle = '#8A94A8'; ux.fillText('Without', pl+150, pt+12);
-  pinChurn.xy = p >= 1 ? [[X(2.2), Y(curR[2]*.8+curR[3]*.2)], [X(14.5), Y(curR[14]*.5+curR[15]*.5)], [X(30)-4, Y(curR[30])]] : [null,null,null]; syncPins(pinChurn);
   if (frame % 8 === 0){ $('#uD30').textContent = Math.round(curR[30]*100)+'%'; const m = curR.slice(1).reduce((a,b)=>a+b,0)/30; $('#uStk').textContent = Math.round(m*100*.62)+'%'; }
 }
 
-/* ---- advertiser-view pins on each chart ---- */
-const ALLPINS = [];
-function makePins(cvEl, defs){
-  const pop = document.createElement('div'); pop.className = 'ipop'; pop.setAttribute('role','dialog');
-  pop.innerHTML = '<button class="x" aria-label="Close">×</button><div class="e"></div><b></b><p></p><div class="you"><span class="h">What it means for you</span><span class="t"></span></div>';
-  cvEl.after(pop);
-  const o = { xy: defs.map(() => null), sel: -1, pop, cvEl, defs, btns: [] };
-  o.btns = defs.map((d,i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; b.textContent = i+1; b.setAttribute('aria-label', d.s); b.hidden = true; cvEl.appendChild(b);
-    b.addEventListener('click', e => { e.stopPropagation(); select(o, o.sel === i ? -1 : i); }); return b; });
-  pop.querySelector('.x').addEventListener('click', () => select(o, -1));
-  cvEl.addEventListener('click', e => { if (!o.noAuto && !e.target.closest('.pin')) select(o, -1); });
-  ALLPINS.push(o); return o;
-}
-function select(o, i){ ALLPINS.forEach(q => { if (q !== o && q.sel >= 0){ q.sel = -1; q.btns.forEach(b => b.classList.remove('on')); q.pop.classList.remove('on'); } });
-  o.sel = i; o.btns.forEach((b,j) => b.classList.toggle('on', j===i)); if (i < 0){ o.pop.classList.remove('on'); return; }
-  const d = o.defs[i]; o.pop.querySelector('.e').textContent = d.e; o.pop.querySelector('b').textContent = d.s; o.pop.querySelector('p').textContent = d.x; o.pop.querySelector('.t').textContent = d.y;
-  o.pop.classList.add('on'); syncPins(o); }
-function syncPins(o){
-  const CW_ = o.cvEl.clientWidth; o.btns.forEach((b,i) => { const p = o.xy[i]; b.hidden = !p; if (p) b.style.transform = `translate(${Math.max(14, Math.min(CW_ - 14, p[0]))}px,${p[1]}px)`; });
-  if (o.sel < 0 || !o.xy[o.sel] || getComputedStyle(o.pop).position !== 'absolute') return;
-  const [x,y] = o.xy[o.sel], W = o.cvEl.clientWidth, H = o.cvEl.clientHeight, w = o.pop.offsetWidth, h = o.pop.offsetHeight;
-  let L = x > W/2 ? x - w - 22 : x + 22; L = Math.max(10, Math.min(W - w - 10, L)); let T = Math.max(8, Math.min(H - h - 6, y - h/2));
-  o.pop.style.left = L + 'px'; o.pop.style.top = (o.cvEl.offsetTop + T) + 'px';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') ALLPINS.forEach(o => o.sel >= 0 && select(o, -1)); });
-
-const pinCart = makePins($('#ccv'), [
-  {e:'Checkout drop-off', s:'Carts that stall', x:'Most shoppers who add to cart leave before paying. Without retargeting, that intent is simply lost.', y:'Your highest-intent audience already exists in your app data. Radian builds it for you automatically.'},
-  {e:'Dynamic ad', s:'The ad shows what they left', x:'Dynamic creative shows the exact products left in the cart, plus related picks the user is likely to want.', y:'Ads stay relevant at catalogue scale without your team designing a variant per product.'},
-  {e:'Recovered order', s:'Won back', x:'Returning shoppers finish checkout. Every orange dot is an order that would otherwise have been lost.', y:'Track recovered orders on their own so you see incremental revenue, not just clicks.'} ]);
-const pinRev = makePins($('#rcv'), [
-  {e:'Week 1', s:'Learning your catalogue', x:'DCO starts scoring which product each user is most likely to buy, from your first-party data and Radian’s models.', y:'Share your product feed once. No manual creative per SKU.'},
-  {e:'Week 6', s:'The gap opens', x:'Each user now sees the product with the highest buy probability, so revenue pulls ahead of the no-retargeting baseline.', y:'The shaded area is incremental revenue. Ask us for a holdout test to prove it on your app.'},
-  {e:'Week 12', s:'Lift that compounds', x:'The lift holds and grows as every new purchase feeds back into the model.', y:'Revenue grows faster than spend over time, so ROAS improves the longer you run.'} ]);
-const pinLtv = makePins($('#lcv'), [
-  {e:'Best path', s:'The winning combination', x:'Radian scores every exchange × app × creative combination on down-funnel value, not on clicks or installs.', y:'Budget moves to the combinations that bring paying users, automatically.'},
-  {e:'Average path', s:'What spreading budget evenly gets you', x:'This is the LTV of an average path across all combinations.', y:'The gap between the two lines is LTV you leave on the table without path-level optimisation.'} ]);
-const pinChurn = makePins($('#ucv'), [
-  {e:'Days 1–3', s:'The steep drop', x:'Most apps lose the bulk of new users in the first week. The dashed line is what happens with no re-engagement.', y:'Start re-engaging in days, not weeks. The first touch does the most work.'},
-  {e:'Day 14', s:'Every touch lifts retention', x:'Each orange tick is a re-engagement ad, and retention bumps after each one.', y:'Choose a frequency per audience. Balanced keeps the lift without ad fatigue.'},
-  {e:'Day 30', s:'More users still active', x:'A higher day-30 retention means a healthier DAU/MAU and more users who go on to pay.', y:'Retained users don’t need to be re-acquired. That is where ROAS compounds.'} ]);
-
-
-
-/* ---- 6. ROAS ENGINE ---- */
-const lpc = $('#lpc'), occ = $('#occ'), sC = [$('#s0c'), $('#s1c'), $('#s2c')]; let lpx, LPW, LPH, ocx, OCW, OCH; const sX = [];
-[lpc, occ, ...sC].forEach(el => visIO.observe(el));
-let eDay = 0, ePlay = !RM, tCPI = 1.2, dragCPI = false; const eLoopQ = [];
-const PH = ['installs','actions','ROAS'];
-$('#engPlay').addEventListener('click', () => { ePlay = !ePlay; if (ePlay && eDay >= 60) eDay = 0; $('#engPlay').setAttribute('aria-label', ePlay ? 'Pause' : 'Play'); $('#engIco').innerHTML = ePlay ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; });
-$('#engDay').addEventListener('input', e => { eDay = +e.target.value; if (ePlay) $('#engPlay').click(); });
-const engSeen = () => seen(lpc) || seen(occ) || sC.some(seen);
-const rnd = (() => { let a = 7; return () => (a = (a*16807) % 2147483647) / 2147483647; })();
-const NOISE = [...Array(121)].map(() => rnd());
-function tickEngine(){
-  if (ePlay && engSeen()){ eDay += .035; if (eDay >= 60){ eDay = 60; $('#engPlay').click(); } }
-  const ph = eDay < 20 ? 0 : eDay < 40 ? 1 : 2;
-  if (frame % 6 === 0){ $('#engDay').value = eDay; $('#engDay').style.setProperty('--p', (eDay/60*100)+'%');
-    $('#engLab').innerHTML = `Day <b>${Math.floor(eDay)}</b> · optimising for <span class="o">${PH[ph]}</span>`;
-    $('#mver').textContent = 'model v1.' + String(Math.floor(eDay/6)).padStart(2,'0');
-    [0,1,2].forEach(i => $('#stg'+i).classList.toggle('on', i === ph)); }
-}
-function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect(x, y, w, h, r); }
-
-let loopGeo = null, loopHead = null, loopSt = [], loopSel = -1, loopHov = -1, loopHovHead = false, loopDrag = false, loopLastA = 0;
-const lpcv = $('#lpcv');
-const pinLoop = makePins(lpcv, [
-  {e:'Station 1', s:'First-party data', x:'Events from your app (installs, sign-ups, purchases) flow in through your MMP.', y:'The more events you share, the faster Radian learns who your best users are.'},
-  {e:'Station 2', s:'Model training', x:'Radian retrains on the newest data every cycle. Each lap of the loop is a new model version.', y:'Performance keeps improving without you rebuilding audiences or bidding rules.'},
-  {e:'Station 3', s:'Radian engine', x:'The new model prices every impression in real time and updates bids across exchanges.', y:'You pay more only for users likely to hit your goal, and less for everyone else.'},
-  {e:'Station 4', s:'Campaign data', x:'What won, what converted and what each user was worth flows straight back into the loop.', y:'Every dollar you spend also buys learning, so later spend works harder.'} ]);
-pinLoop.btns.forEach(b => b.style.display = 'none'); pinLoop.noAuto = true;
-const lpPos = e => { const r = lpc.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-let loopPend = null;
-lpc.addEventListener('pointerdown', e => { const [mx,my] = lpPos(e); if (!loopGeo) return; loopPend = {x:mx, y:my, id:e.pointerId}; });
-lpc.addEventListener('pointermove', e => { const [mx,my] = lpPos(e); if (!loopGeo) return;
-  if (loopPend && !loopDrag && Math.hypot(mx - loopPend.x, my - loopPend.y) > 5){ const onRing = Math.abs(Math.hypot(loopPend.x - loopGeo.cx, loopPend.y - loopGeo.cy) - loopGeo.R) < 18;
-    if (onRing){ loopDrag = true; loopLastA = Math.atan2(loopPend.y - loopGeo.cy, loopPend.x - loopGeo.cx); if (ePlay) $('#engPlay').click(); try { lpc.setPointerCapture(loopPend.id); } catch(_){} } else loopPend = null; }
-  if (loopDrag){ const a = Math.atan2(my - loopGeo.cy, mx - loopGeo.cx); let d = a - loopLastA; if (d > Math.PI) d -= 6.2832; if (d < -Math.PI) d += 6.2832; loopLastA = a; eDay = Math.max(0, Math.min(60, eDay + d/6.2832*6)); e.preventDefault(); return; }
-  loopHov = loopSt.findIndex(p => p && Math.hypot(mx - p[0], my - p[1]) < 30); const nearRing = Math.abs(Math.hypot(mx - loopGeo.cx, my - loopGeo.cy) - loopGeo.R) < 14;
-  loopHovHead = !!(loopHead && Math.hypot(mx - loopHead[0], my - loopHead[1]) < 22);
-  lpc.style.cursor = loopHov >= 0 ? 'pointer' : (loopHovHead || nearRing) ? 'grab' : ''; });
-lpc.addEventListener('pointerup', e => { const [mx,my] = lpPos(e);
-  if (!loopDrag && loopPend){ const hit = loopSt.findIndex(p => p && Math.hypot(mx - p[0], my - p[1]) < 30); loopSel = hit >= 0 && hit !== loopSel ? hit : -1; select(pinLoop, loopSel); }
-  loopDrag = false; loopPend = null; });
-lpc.addEventListener('pointercancel', () => { loopDrag = false; loopPend = null; });
-lpc.addEventListener('pointerleave', () => { loopHov = -1; loopHovHead = false; });
-lpc.style.touchAction = 'pan-y';
-function drawLoop(){
-  const W = LPW, H = LPH, c = lpx; c.clearRect(0,0,W,H);
-  const SM = W < 420, cx = SM ? W/2 : W/2 - 22, cy = H/2 - 2, R = SM ? Math.min(W*.3, H*.29) : Math.min(W*.18, H*.29); loopGeo = {cx, cy, R};
-  const ST = [ {a:-Math.PI/2, n:'First-party data', s:'events from your app', k:'data'},
-               {a:0, n:'Model training', s:'retrains on new data', k:'train'},
-               {a:Math.PI/2, n:'Radian engine', s:'updated bids', k:'engine'},
-               {a:Math.PI, n:'Campaign data', s:'live results', k:'camp'} ];
-  const at = (ang, r) => [cx + Math.cos(ang)*(r||R), cy + Math.sin(ang)*(r||R)];
-  const laps = eDay/6, head = -Math.PI/2 + (laps % 1)*6.2832;
-  // track: blue for data, orange for model and bids
-  c.lineCap = 'round';
-  [[-Math.PI, -Math.PI/2, '#AFC6EE'], [-Math.PI/2, 0, '#AFC6EE'], [0, Math.PI/2, '#F7B48A'], [Math.PI/2, Math.PI, '#F7B48A']].forEach(([a0,a1,col]) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R, a0 + .26, a1 - .26); c.stroke();
-    const m = (a0+a1)/2, [mx,my] = at(m), d = m + Math.PI/2; c.fillStyle = col; c.beginPath(); c.moveTo(mx + Math.cos(d)*6, my + Math.sin(d)*6); c.lineTo(mx + Math.cos(d+2.5)*6, my + Math.sin(d+2.5)*6); c.lineTo(mx + Math.cos(d-2.5)*6, my + Math.sin(d-2.5)*6); c.closePath(); c.fill(); });
-  // comet: one lap = one model version
-  for (let i=0;i<22;i++){ const ang = head - i*.035, [x,y] = at(ang), q = ((ang % 6.2832) + 6.2832) % 6.2832, warm = q > 0 && q < Math.PI; c.fillStyle = warm ? `rgba(242,107,29,${(1-i/22)*.85})` : `rgba(29,95,209,${(1-i/22)*.85})`; c.beginPath(); c.arc(x, y, (loopDrag ? 5.5 : 4.6)*(1-i/26), 0, 6.283); c.fill(); }
-  { const [hx2,hy2] = at(head); c.fillStyle = '#fff'; c.strokeStyle = '#F26B1D'; c.lineWidth = 2.2; c.beginPath(); c.arc(hx2, hy2, loopDrag || loopHovHead ? 8 : 6.5, 0, 6.283); c.fill(); c.stroke(); loopHead = [hx2, hy2]; }
-  // ambient particles
-  for (let i=0;i<10;i++){ const ang = (frame*.0025 + i/10*6.2832) % 6.2832, [x,y] = at(ang), warm = ang < Math.PI; c.fillStyle = warm ? 'rgba(242,107,29,.45)' : 'rgba(29,95,209,.45)'; c.beginPath(); c.arc(x, y, 1.8, 0, 6.283); c.fill(); }
-  // stations
-  const hq = ((head % 6.2832) + 6.2832) % 6.2832;
-  ST.forEach((S,i) => { const [x,y] = at(S.a), sa = ((S.a % 6.2832) + 6.2832) % 6.2832; let dd = Math.abs(hq - sa); dd = Math.min(dd, 6.2832 - dd); const glow = Math.max(0, 1 - dd/.5);
-    if (glow > 0){ c.fillStyle = `rgba(242,107,29,${.18*glow})`; c.beginPath(); c.arc(x, y, 30 + 8*glow, 0, 6.283); c.fill(); }
-    const dark = S.k === 'engine'; c.save(); c.shadowColor = 'rgba(11,18,32,.18)'; c.shadowBlur = 12; c.shadowOffsetY = 4; c.fillStyle = dark ? '#0B1220' : '#fff'; c.beginPath(); c.arc(x, y, 26, 0, 6.283); c.fill(); c.restore();
-    if (!dark){ c.strokeStyle = '#CFD8E8'; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, 26, 0, 6.283); c.stroke(); }
-    // icons
-    if (S.k === 'data'){ [[-9,-8],[-9,-1],[-9,6]].forEach(([dx,dy],j) => { c.fillStyle = ['#F26B1D','#F5B83D','#3DBE7A'][j]; c.beginPath(); c.arc(x+dx, y+dy, 2, 0, 6.283); c.fill(); c.fillStyle = '#CFD8E8'; c.fillRect(x+dx+5, y+dy-1.5, 13 - j*3, 3); }); }
-    if (S.k === 'train'){ const pts = [[-9,-6],[-9,6],[0,-9],[0,0],[0,9],[9,-4],[9,5]]; c.strokeStyle = 'rgba(29,95,209,.45)'; c.lineWidth = 1; [[0,2],[0,3],[1,3],[1,4],[2,5],[3,5],[3,6],[4,6]].forEach(([p,q]) => { c.beginPath(); c.moveTo(x+pts[p][0], y+pts[p][1]); c.lineTo(x+pts[q][0], y+pts[q][1]); c.stroke(); });
-      pts.forEach(([dx,dy],j) => { c.fillStyle = j === 3 ? '#F26B1D' : '#1D5FD1'; c.beginPath(); c.arc(x+dx, y+dy, 2.4, 0, 6.283); c.fill(); });
-      c.save(); c.translate(x, y); c.rotate(frame*.02); c.strokeStyle = 'rgba(242,107,29,.7)'; c.setLineDash([3,4]); c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, 31, 0, 6.283); c.stroke(); c.restore(); c.setLineDash([]); }
-    if (S.k === 'engine'){ drawMark(c, MARK, x, y, 32); }
-    if (S.k === 'camp'){ for (let j=0;j<5;j++){ const h = 5 + j*3 + Math.sin(frame*.05 + j)*1.5; c.fillStyle = j > 2 ? '#F26B1D' : '#9CC0F7'; c.beginPath(); c.roundRect(x - 11 + j*4.6, y + 9 - h, 3.4, h, 1); c.fill(); } }
-    // labels: top/bottom outside; left/right beside the node on wide screens; halo so the ring never cuts through text
-    const side = !SM && (S.k === 'train' || S.k === 'camp'); let lx_ = x, ly_ = y + (S.k === 'data' ? -40 : 46), al = 'center';
-    if (side){ al = S.k === 'train' ? 'left' : 'right'; lx_ = x + (S.k === 'train' ? 36 : -36); ly_ = y + 2; }
-    else if (S.k === 'train') lx_ = Math.min(W - 60, x); else if (S.k === 'camp') lx_ = Math.max(60, x);
-    const on = loopSel === i || loopHov === i;
-    const halo = (t, xx, yy) => { c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = 'rgba(248,250,254,.96)'; c.strokeText(t, xx, yy); c.fillText(t, xx, yy); };
-    c.textAlign = al; c.fillStyle = on ? '#C2500F' : '#0B1220'; c.font = `600 ${SM ? 11.5 : 12.5}px "PP Mori", "Hanken Grotesk", sans-serif`; halo(S.n, lx_, ly_);
-    if (!SM || S.k === 'data' || S.k === 'engine'){ c.fillStyle = '#667391'; c.font = `${SM ? 10 : 10.5}px "PP Mori", "Hanken Grotesk", sans-serif`; halo(S.s, lx_, ly_ + (S.k === 'data' ? -15 : 15)); }
-    if (on){ c.strokeStyle = '#F26B1D'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 30, 0, 6.283); c.stroke(); }
-    loopSt[i] = [x, y];
-  });
-  pinLoop.xy = loopSt.map(p => p ? [p[0], p[1]] : null); syncPins(pinLoop); if (pinLoop.sel !== loopSel){ loopSel = pinLoop.sel; }
-  // centre readout
-  const v = Math.floor(laps), ph = eDay < 20 ? 'installs' : eDay < 40 ? 'actions' : 'ROAS';
-  c.textAlign = 'center'; c.fillStyle = '#667391'; c.font = '10.5px "PP Mori", "Hanken Grotesk", sans-serif'; c.fillText('model', cx, cy - 16);
-  c.fillStyle = '#0B1220'; c.font = `700 ${SM ? 22 : 26}px "PP Mori", "Hanken Grotesk", sans-serif`; c.fillText('v1.' + String(v).padStart(2,'0'), cx, cy + 10);
-  c.font = '600 11px "PP Mori", "Hanken Grotesk", sans-serif'; const pw = c.measureText('for ' + ph).width + 16; c.fillStyle = 'rgba(242,107,29,.12)'; c.beginPath(); c.roundRect(cx - pw/2, cy + 20, pw, 20, 10); c.fill(); c.fillStyle = '#C2500F'; c.fillText('for ' + ph, cx, cy + 34);
-}
-function drawOutcome(){
-  const W = OCW, H = OCH, c = ocx; c.clearRect(0,0,W,H);
-  const SM = W < 420, pl = SM ? 38 : 46, pr = SM ? 40 : 52, pt = 52, pb = 34, X = d => pl + d/60*(W-pl-pr), t1 = eDay;
-  const act = d => 40 + 340*Math.pow(d/60, 1.6), cpa = d => 1.4 + 4.4*Math.exp(-d/13);
-  const YA = v => pt + (1 - v/400)*(H-pt-pb), YC = v => pt + (1 - v/6)*(H-pt-pb);
-  // legend
-  c.font = '600 12px "PP Mori", "Hanken Grotesk", sans-serif'; c.textAlign = 'left'; c.fillStyle = '#F26B1D'; c.fillRect(pl, 14, 14, 3); c.fillStyle = '#C2500F'; c.fillText('Actions per day', pl + 20, 19);
-  const lw = c.measureText('Actions per day').width; c.fillStyle = '#1D5FD1'; c.fillRect(pl + lw + 40, 14, 14, 3); c.fillText('Cost per action', pl + lw + 60, 19);
-  // stage bands
-  [['installs',0,20],['actions',20,40],['ROAS',40,60]].forEach(([n,a,b],i) => { const on = t1 >= a && (t1 < b || (b === 60 && t1 >= 60)); c.fillStyle = on ? 'rgba(242,107,29,.06)' : (i % 2 ? 'rgba(11,18,32,.02)' : 'rgba(0,0,0,0)'); c.fillRect(X(a), pt - 12, X(b) - X(a), H - pt - pb + 12);
-    c.fillStyle = on ? '#C2500F' : '#98A2B8'; c.font = `${on ? 600 : 400} 10.5px "PP Mori", "Hanken Grotesk", sans-serif`; c.textAlign = 'center'; c.fillText((SM ? '' : 'optimise ') + n, (X(a)+X(b))/2, pt - 1); });
-  // grid + axes
-  c.font = '10.5px "PP Mori", "Hanken Grotesk", sans-serif';
-  for (let k=0;k<=4;k++){ const y = Math.round(pt + k*(H-pt-pb)/4) + .5; c.strokeStyle = '#EEF1F6'; c.lineWidth = 1; c.beginPath(); c.moveTo(pl, y); c.lineTo(W-pr, y); c.stroke();
-    c.textAlign = 'right'; c.fillStyle = '#C2500F'; c.fillText(400 - k*100, pl - 7, y + 3.5); c.textAlign = 'left'; c.fillStyle = '#1D5FD1'; c.fillText('$' + (6 - k*1.5).toFixed(k % 2 ? 1 : 0), W - pr + 7, y + 3.5); }
-  c.textAlign = 'center'; c.fillStyle = '#98A2B8'; [0,20,40,60].forEach(d => c.fillText('day ' + d, Math.min(W - pr - 16, Math.max(pl + 16, X(d))), H - 12));
-  // ghost of the full curves, then the real ones up to today
-  const path = (f, Y, to) => { c.beginPath(); for (let d=0; d<=to; d+=.5) { d ? c.lineTo(X(d), Y(f(d))) : c.moveTo(X(d), Y(f(d))); } c.lineTo(X(to), Y(f(to))); };
-  c.setLineDash([3,5]); c.lineWidth = 1.4; c.strokeStyle = 'rgba(242,107,29,.3)'; path(act, YA, 60); c.stroke(); c.strokeStyle = 'rgba(29,95,209,.3)'; path(cpa, YC, 60); c.stroke(); c.setLineDash([]);
-  if (t1 > .2){
-    const gA = c.createLinearGradient(0, pt, 0, H-pb); gA.addColorStop(0, 'rgba(242,107,29,.22)'); gA.addColorStop(1, 'rgba(242,107,29,0)');
-    path(act, YA, t1); c.lineTo(X(t1), H-pb); c.lineTo(X(0), H-pb); c.closePath(); c.fillStyle = gA; c.fill();
-    c.lineJoin = 'round'; c.lineCap = 'round';
-    path(cpa, YC, t1); c.strokeStyle = '#1D5FD1'; c.lineWidth = 2.4; c.stroke();
-    path(act, YA, t1); c.strokeStyle = '#F26B1D'; c.lineWidth = 2.8; c.stroke();
-    c.strokeStyle = 'rgba(11,18,32,.2)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(t1) + .5, pt - 12); c.lineTo(X(t1) + .5, H - pb); c.stroke();
-    // value chips
-    const chip = (x, y, txt, col, bgc) => { c.font = '600 11.5px "PP Mori", "Hanken Grotesk", sans-serif'; const w = c.measureText(txt).width + 16; let bx = x + 10; if (bx + w > W - pr + 30) bx = x - w - 10; c.fillStyle = bgc; c.beginPath(); c.roundRect(bx, y - 11, w, 22, 11); c.fill(); c.fillStyle = col; c.textAlign = 'left'; c.fillText(txt, bx + 8, y + 4); };
-    const ya = YA(act(t1)), yc = YC(cpa(t1)), sep = Math.abs(ya - yc) < 26 ? (ya < yc ? -13 : 13) : 0;
-    [[YA, act, '#F26B1D'], [YC, cpa, '#1D5FD1']].forEach(([Y,f,col]) => { c.fillStyle = '#fff'; c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(X(t1), Y(f(t1)), 5, 0, 6.283); c.fill(); c.stroke(); });
-    chip(X(t1), ya + sep, Math.round(act(t1)) + ' actions/day', '#fff', '#F26B1D'); chip(X(t1), yc - sep, '$' + cpa(t1).toFixed(2) + ' per action', '#fff', '#1D5FD1');
-  }
-}
-const sP = [0,0,0], sHold = [0,0,0];
-function drawStageCharts(){
-  sC.forEach((cv, i) => { if (!seen(cv)) return; const [c, W, H] = sX[i]; c.clearRect(0,0,W,H);
-    if (RM) sP[i] = 1; else if (sP[i] < 1) sP[i] = Math.min(1, sP[i] + 1/110); else if (++sHold[i] > 200){ sHold[i] = 0; sP[i] = 0; }
-    const pl = 14, pr = 14, pt = 14, pb = 14, X = t => pl + t*(W-pl-pr), Y = v => pt + (1-v)*(H-pt-pb);
-    const t1 = Math.max(.002, ease(sP[i])), on = (eDay < 20 ? 0 : eDay < 40 ? 1 : 2) === i, col = on ? '#F26B1D' : '#1D5FD1';
-    if (i === 0){
-      const maxC = 4, yv = v => v/maxC, ecpi = t => tCPI + (3.6 - tCPI)*Math.exp(-6*t) + .35*Math.sin(16*t)*Math.exp(-3.5*t);
-      c.strokeStyle = 'rgba(11,18,32,.45)'; c.setLineDash([5,5]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(pl, Y(yv(tCPI))); c.lineTo(W-pr, Y(yv(tCPI))); c.stroke(); c.setLineDash([]);
-      const lbl = `Target CPI $${tCPI.toFixed(2)}`; c.font = '600 11.5px "PP Mori", "Hanken Grotesk", sans-serif'; const lw = c.measureText(lbl).width + 16;
-      const ty2 = Y(yv(tCPI)) + 8; c.fillStyle = '#fff'; c.strokeStyle = dragCPI ? '#0B1220' : '#CFD8E8'; c.lineWidth = 1; c.beginPath(); c.roundRect(W-pr-lw, ty2, lw, 20, 6); c.fill(); c.stroke(); c.fillStyle = '#0B1220'; c.textAlign = 'left'; c.fillText(lbl, W-pr-lw+8, ty2+14);
-      c.strokeStyle = col; c.lineWidth = 2.4; c.beginPath(); for (let t=0;t<=t1;t+=.005){ t?c.lineTo(X(t),Y(yv(ecpi(t)))):c.moveTo(X(t),Y(yv(ecpi(t)))); } c.stroke();
-      if (t1 > .01){ c.fillStyle = '#fff'; c.font = '600 11.5px "PP Mori", "Hanken Grotesk", sans-serif'; const v = `eCPI $${ecpi(t1).toFixed(2)}`, vw = c.measureText(v).width + 14; const vx = Math.max(pl, Math.min(X(t1)-vw/2, W-pr-vw)), vy = Math.max(2, Y(yv(ecpi(t1)))-30); c.strokeStyle = col; c.beginPath(); c.roundRect(vx, vy, vw, 20, 6); c.fill(); c.stroke(); c.fillStyle = col; c.fillText(v, vx+7, vy+14); }
-    } else if (i === 1){
-      const nz = t => { const k = t*24, j = Math.min(23, Math.floor(k)), u = k - j, w = u*u*(3-2*u); return NOISE[j]*(1-w) + NOISE[j+1]*w; }, f = t => .1 + .64*t + (nz(t)-.5)*.16*(1+t);
-      c.strokeStyle = 'rgba(29,95,209,.35)'; c.setLineDash([4,5]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(X(0), Y(.1)); c.lineTo(X(1), Y(.74)); c.stroke(); c.setLineDash([]);
-      c.strokeStyle = col; c.lineWidth = 2.4; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath(); for (let t=0;t<=t1;t+=.004){ t?c.lineTo(X(t),Y(f(t))):c.moveTo(X(t),Y(f(t))); } c.stroke();
-      if (t1 > .02){ c.fillStyle = '#fff'; c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(X(t1), Y(f(t1)), 4, 0, 6.283); c.fill(); c.stroke(); }
-    } else {
-      const f = t => { let v = .05; [[.12,.22,.03],[.3,.1,.03],[.42,.14,.025],[.58,.62,.04],[.7,.72,.03],[.8,.28,.03],[.93,.9,.03]].forEach(([m,a,w]) => v += a*Math.exp(-Math.pow((t-m)/w,2))); return Math.min(.97, v); };
-      const g = c.createLinearGradient(0,pt,0,H-pb); g.addColorStop(0, on ? 'rgba(242,107,29,.35)' : 'rgba(29,95,209,.28)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      c.fillStyle = g; c.beginPath(); c.moveTo(X(0), H-pb); for (let t=0;t<=t1;t+=.004) c.lineTo(X(t), Y(f(t))); c.lineTo(X(t1), H-pb); c.closePath(); c.fill();
-      c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); for (let t=0;t<=t1;t+=.004){ t?c.lineTo(X(t),Y(f(t))):c.moveTo(X(t),Y(f(t))); } c.stroke();
-    }
-  });
-}
-// drag the target CPI line
-(() => { const cv = $('#s0v'); const yToCPI = y => { const H = sX[0][2], v = 1 - (y - 14)/(H - 28); return Math.max(.4, Math.min(3.2, v*4)); };
-  cv.style.cursor = 'ns-resize'; cv.style.touchAction = 'none';
-  cv.addEventListener('pointerdown', e => { dragCPI = true; cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect(); tCPI = yToCPI(e.clientY - r.top); });
-  cv.addEventListener('pointermove', e => { if (!dragCPI) return; const r = cv.getBoundingClientRect(); tCPI = yToCPI(e.clientY - r.top); });
-  const end = () => dragCPI = false; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); })();
-
 /* only draw what is on screen */
-function resize(){ [hx,HW,HH] = fit(hc); [cx,CCW,CCH] = fit(cc); placeC(); [rx,RW,RH] = fit(rc); [lx,LW,LH] = fit(lc); [ux,UW,UH] = fit(uc); [lpx,LPW,LPH] = fit(lpc); [ocx,OCW,OCH] = fit(occ); sC.forEach((cv,i) => sX[i] = fit(cv)); resetCta(); }
+function resize(){ [hx,HW,HH] = fit(hc); [cx,CCW,CCH] = fit(cc); placeC(); [rx,RW,RH] = fit(rc); [lx,LW,LH] = fit(lc); [ux,UW,UH] = fit(uc); resetCta(); }
 addEventListener('resize', resize); resize(); visIO.observe(cta);
 function loop(){
   frame++;
-  if (seen(hc)) drawHero(); if (seen(cc)) drawCart(); if (seen(rc)) drawRev(); if (seen(lc)) drawLtv(); if (seen(uc)) drawChurn(); tickEngine(); if (seen(lpc)) drawLoop(); if (seen(occ)) drawOutcome(); drawStageCharts(); if (seen(cta)) drawCta();
+  if (seen(hc)) drawHero(); if (seen(cc)) drawCart(); if (seen(rc)) drawRev(); if (seen(lc)) drawLtv(); if (seen(uc)) drawChurn(); if (seen(cta)) drawCta();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

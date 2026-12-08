@@ -45,16 +45,17 @@ def icon(k): return f'<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="tru
 E = lambda s: s  # copy is trusted, written by us (may contain <em>)
 
 def sec_cards(s, idx):
-    items = ''.join(f'<article class="acard reveal"><span class="n">{i+1:02d}</span>{icon(ic)}<h3>{t}</h3><p>{p}</p></article>' for i,(t,p,ic) in enumerate(s['items']))
+    items = ''.join(f'<article class="acard reveal">{icon(ic)}<h3>{t}</h3><p>{p}</p></article>' for t,p,ic in s['items'])
     cols = ' g2' if len(s['items']) in (2,4) else ''
     return f'<section class="asec"{sid(s)}><div class="ash reveal"><span class="ey">{s["ey"]}</span><h2>{s["h2"]}</h2>{p_(s)}</div><div class="agrid{cols}">{items}</div></section>'
-def sec_steps(s, idx):
+def sec_steps(s, idx):  # process steps: only used on our-approach.html
     items = ''.join(f'<li class="gstep reveal"><span class="n">{i+1:02d}</span><b>{t}</b><small>{p}</small></li>' for i,(t,p) in enumerate(s['items']))
     return f'<section class="asec"{sid(s)}><div class="ash reveal"><span class="ey">{s["ey"]}</span><h2>{s["h2"]}</h2>{p_(s)}</div><ol class="gsteps">{items}</ol></section>'
 def sec_stats(s, idx):
     items = ''.join(f'<div class="gstat reveal"><b>{n}</b><span>{l}</span></div>' for n,l in s['items'])
     note = f'<p class="gnote">{s["note"]}</p>' if s.get('note') else ''
-    return f'<section class="asec"{sid(s)}><div class="ash reveal"><span class="ey">{s["ey"]}</span><h2>{s["h2"]}</h2>{p_(s)}</div><div class="gstats">{items}</div>{note}</section>'
+    cols = ' g2' if len(s['items']) == 2 else ''
+    return f'<section class="asec"{sid(s)}><div class="ash reveal"><span class="ey">{s["ey"]}</span><h2>{s["h2"]}</h2>{p_(s)}</div><div class="gstats{cols}">{items}</div>{note}</section>'
 def sec_faq(s, idx):
     items = ''.join(f'<details class="gfaq reveal"><summary>{q}<i aria-hidden="true"></i></summary><p>{a}</p></details>' for q,a in s['items'])
     return f'<section class="asec"{sid(s)}><div class="ash reveal"><span class="ey">{s["ey"]}</span><h2>{s["h2"]}</h2>{p_(s)}</div><div class="gfaqs">{items}</div></section>'
@@ -80,8 +81,9 @@ def sec_prose(s, idx):
     note = f'<p class="gdraft">{s["note"]}</p>' if s.get('note') else ''
     return f'<section class="asec gprose-sec"{sid(s)}><div class="gprose-grid"><aside class="gaside"><span class="mono">Contents</span>{toc}</aside><div class="gprose">{note}{body}</div></div></section>'
 def sec_contact(s, idx):
-    cards = ''.join(f'<article class="acard reveal"><span class="n">{i+1:02d}</span>{icon(ic)}<h3>{t}</h3><p>{p}</p>{a}</article>' for i,(t,p,ic,a) in enumerate(s['items']))
-    return f'<section class="asec"{sid(s)}><div class="ash reveal"><span class="ey">{s["ey"]}</span><h2>{s["h2"]}</h2>{p_(s)}</div><div class="agrid">{cards}</div></section>'
+    cards = ''.join(f'<article class="acard reveal">{icon(ic)}<h3>{t}</h3><p>{p}</p>{a}</article>' for t,p,ic,a in s['items'])
+    cols = ' g2' if len(s['items']) in (2,4) else ''
+    return f'<section class="asec"{sid(s)}><div class="ash reveal"><span class="ey">{s["ey"]}</span><h2>{s["h2"]}</h2>{p_(s)}</div><div class="agrid{cols}">{cards}</div></section>'
 def sid(s): return f' id="{s["id"]}"' if s.get('id') else ''
 def p_(s): return f'<p>{s["p"]}</p>' if s.get('p') else ''
 SECS = dict(cards=sec_cards, steps=sec_steps, stats=sec_stats, faq=sec_faq, list=sec_list, terms=sec_terms, prose=sec_prose, contact=sec_contact)
@@ -94,8 +96,8 @@ def hero(pg):
     ctas += '</div>'
     copy = f'<div class="copy">{crumb}<h1>{pg["h1"]}</h1><p class="lede">{pg["lede"]}</p>{ctas}</div>'
     if w:
-        vis = (f'<div class="card reveal" role="region" aria-label="{html.escape(w["title"])}"><div class="ctop"><span class="t"><i></i>{w["title"]}</span><span class="tag">{w.get("tag","click any node")}</span></div>'
-               f'<div class="cv gflow" style="height:{w.get("h",340)}px"><canvas aria-hidden="true"></canvas></div><div class="cfoot"><span class="gsum"></span><span class="note">{w.get("note","illustrative")}</span></div></div>')
+        vis = (f'<div class="card reveal" role="region" aria-label="{html.escape(w["title"])}"><div class="ctop"><span class="t"><i></i>{w["title"]}</span></div>'
+               f'<div class="cv gflow" style="height:{w.get("h",340)}px"><canvas aria-hidden="true"></canvas></div><div class="cfoot"><span class="gsum"></span></div></div>')
         return f'<section class="ah" id="top"><div class="wrap">{copy}{vis}</div></section>'
     return f'<section class="ah gsmall" id="top"><div class="wrap">{copy}</div></section>'
 
@@ -109,7 +111,9 @@ for pg in pc.PAGES:
     head = head.replace('<!doctype html>', '<!doctype html>\n<!-- DRAFT COPY: written as placeholder text for the redesign. Review and replace before launch. Generated from advertisers.html shell. -->', 1)
     body = hero(pg) + '<div class="wrap">' + ''.join(SECS[s['type']](s, i) for i, s in enumerate(pg['sections'])) + '</div>'
     cta = re.sub(r'<h2>.*?</h2>', f'<h2>{pg["cta_h2"]}</h2>', cta_tpl, count=1, flags=re.S)
-    cta = cta.replace('>Get Started <span class="ar">', f'>{pg.get("cta_btn","Get Started")} <span class="ar">')
+    # one closing CTA: the band keeps the page-specific headline and button label, and opens the lead form
+    cta = cta.replace('id="ctaBtn"', 'id="ctaBtn" data-lead', 1) if 'id="ctaBtn" data-lead' not in cta else cta
+    cta = cta.replace('>Get Started <span class="ar">', f'>{pg.get("cta_btn", pg.get("cta","Get Started"))} <span class="ar">')
     widget_js = ''
     if pg.get('widget'):
         widget_js = FLOW_JS + f'\ninitFlow(document.querySelector(".gflow"), {pc.js(pg["widget"])});\n'

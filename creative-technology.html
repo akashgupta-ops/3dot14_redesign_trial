@@ -765,7 +765,7 @@ window.GO = {
 .ah.gsmall .copy{max-width:820px}
 .agrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .asec:first-child{border-top:0}
-/* steps: numbered editorial rows */
+/* steps: numbered editorial rows (our-approach only) */
 .gsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .gstep{border-top:1px solid rgba(11,18,32,.18);padding:20px 0 8px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s}
 .gstep:hover{border-top-color:var(--orange)}
@@ -824,6 +824,8 @@ window.GO = {
 /* flow widget canvas */
 .gflow{position:relative}.gflow canvas{position:absolute;inset:0;width:100%;height:100%}
 .gsum b{color:var(--text)}
+.acard h3{padding-right:40px}
+.gstats.g2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
 @media (max-width:1020px){.gsteps,.gstats{grid-template-columns:1fr 1fr}.gprose-grid{grid-template-columns:minmax(0,1fr)}.gaside{position:static}}
 @media (max-width:640px){.gsteps,.gstats,.agrid.g2{grid-template-columns:1fr}.grow,.gletter{grid-template-columns:minmax(0,1fr);gap:10px}.gl{font-size:44px}.gflow{height:300px!important}}
 </style>
@@ -912,14 +914,14 @@ window.GO = {
 
 
 <main>
-<section class="ah" id="top"><div class="wrap"><div class="copy"><div class="mono"><b>Technology</b> &nbsp; Creative Technology</div><h1>Creatives that <em>adapt and improve.</em></h1><p class="lede">Build dynamic creatives, test variants continuously and let performance data decide which message each audience sees.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#start" class="btn btn-o" data-lead>Plan creative tests <span class="ar">→</span></a><a href="studio.html" class="btn btn-g">See Studio</a></div></div><div class="card reveal" role="region" aria-label="Creative engine"><div class="ctop"><span class="t"><i></i>Creative engine</span><span class="tag">click any node to adjust</span></div><div class="cv gflow" style="height:340px"><canvas aria-hidden="true"></canvas></div><div class="cfoot"><span class="gsum"></span><span class="note">illustrative</span></div></div></div></section><div class="wrap"><section class="asec"><div class="ash reveal"><span class="ey">Capabilities</span><h2>From one idea to many tested variants.</h2></div><div class="agrid g2"><article class="acard reveal"><span class="n">01</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>Dynamic creative</h3><p>Assemble ads from product feeds and templates in real time.</p></article><article class="acard reveal"><span class="n">02</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9.5 12l3.5 3.5L20 6"/><path d="M15 6h5v5"/></svg></span><h3>Continuous testing</h3><p>Run A/B and multi-variant tests without manual rotation.</p></article><article class="acard reveal"><span class="n">03</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Rich formats</h3><p>Video, playable, native and high-impact units.</p></article><article class="acard reveal"><span class="n">04</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 19.5 9.5 11 18l-5 1 1-5 7.5-9.5Z"/><path d="M13 6l5 5"/></svg></span><h3>Brand consistency</h3><p>Templates keep every variant on brand.</p></article></div></section><section class="asec"><div class="ash reveal"><span class="ey">How it works</span><h2>Make, test, learn, repeat.</h2></div><ol class="gsteps"><li class="gstep reveal"><span class="n">01</span><b>Brief</b><small>Share goals, brand assets and products.</small></li><li class="gstep reveal"><span class="n">02</span><b>Build</b><small>We create templates and first variants.</small></li><li class="gstep reveal"><span class="n">03</span><b>Test</b><small>Variants compete on live traffic.</small></li><li class="gstep reveal"><span class="n">04</span><b>Refine</b><small>Winning ideas inform the next round.</small></li></ol></section><section class="asec"><div class="ash reveal"><span class="ey">Questions</span><h2>Creative FAQ.</h2></div><div class="gfaqs"><details class="gfaq reveal"><summary>Do you produce creatives?<i aria-hidden="true"></i></summary><p>Yes, through 3dot14 Studio, or we can work with your agency's assets.</p></details><details class="gfaq reveal"><summary>Which formats do you support?<i aria-hidden="true"></i></summary><p>Static, video, playable, native and rich-media, depending on inventory.</p></details></div></section></div>
+<section class="ah" id="top"><div class="wrap"><div class="copy"><div class="mono"><b>Technology</b> &nbsp; Creative Technology</div><h1>Creatives that <em>adapt and improve.</em></h1><p class="lede">Build dynamic creatives, test variants continuously and let performance data decide which message each audience sees.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#start" class="btn btn-o" data-lead>Plan creative tests <span class="ar">→</span></a><a href="studio.html" class="btn btn-g">See Studio</a></div></div><div class="card reveal" role="region" aria-label="Creative engine"><div class="ctop"><span class="t"><i></i>Creative engine</span></div><div class="cv gflow" style="height:340px"><canvas aria-hidden="true"></canvas></div><div class="cfoot"><span class="gsum"></span></div></div></div></section><div class="wrap"><section class="asec"><div class="ash reveal"><span class="ey">Capabilities</span><h2>From one idea to many tested variants.</h2></div><div class="agrid g2"><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>Dynamic creative</h3><p>Assemble ads from product feeds and templates in real time.</p></article><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9.5 12l3.5 3.5L20 6"/><path d="M15 6h5v5"/></svg></span><h3>Continuous testing</h3><p>Run A/B and multi-variant tests without manual rotation.</p></article><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Rich formats</h3><p>Video, playable, native and high-impact units.</p></article><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 19.5 9.5 11 18l-5 1 1-5 7.5-9.5Z"/><path d="M13 6l5 5"/></svg></span><h3>Brand consistency</h3><p>Templates keep every variant on brand.</p></article></div></section><section class="asec"><div class="ash reveal"><span class="ey">Questions</span><h2>Creative FAQ.</h2></div><div class="gfaqs"><details class="gfaq reveal"><summary>Do you produce creatives?<i aria-hidden="true"></i></summary><p>Yes, through 3dot14 Studio, or we can work with your agency's assets.</p></details><details class="gfaq reveal"><summary>Which formats do you support?<i aria-hidden="true"></i></summary><p>Static, video, playable, native and rich-media, depending on inventory.</p></details></div></section></div>
 <section style="padding:40px 0 112px" id="start">
   <div class="wrap">
     <div class="cta reveal">
       <canvas id="ctaField" aria-hidden="true"></canvas>
       <div class="in">
         <h2>Bring us the brief. <em>We'll find the creative that converts.</em></h2>
-        <a href="#start" class="btn btn-o" id="ctaBtn" style="min-height:56px;padding:0 32px;font-size:17px">Get Started <span class="ar">→</span></a>
+        <a href="#start" class="btn btn-o" id="ctaBtn" data-lead style="min-height:56px;padding:0 32px;font-size:17px">Plan creative tests <span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -1054,7 +1056,8 @@ $('#ldForm').addEventListener('submit', async e => {
 
 /* ===================== FLOW WIDGET (new pages) =====================
    Columns of selectable nodes feeding one outcome. Click a node to toggle it; lit paths carry moving signals.
-   Uses the GO node helpers from the Glass Orbit theme. Illustrative only. */
+   Uses the GO node helpers from the Glass Orbit theme. Only emitted on pages whose config has a widget;
+   initFlow() returns early if the host is missing. */
 function initFlow(host, cfg){
   if (!host) return;
   const cv = host.querySelector('canvas'), cx = cv.getContext('2d');
@@ -1102,7 +1105,7 @@ function initFlow(host, cfg){
   (function loop(){ fr++; if (vis || fr < 3) draw(); requestAnimationFrame(loop); })();
 }
 
-initFlow(document.querySelector(".gflow"), {"title": "Creative engine", "cols": [{"t": "Inputs", "n": ["Product feed", "Brand kit", "Copy"], "on": [0, 1]}, {"t": "Variants", "n": ["Static", "Video", "Playable", "Native"], "on": [0, 1]}, {"t": "Test", "n": ["A/B", "Multi-arm"], "on": [1]}], "out": "Best creative wins", "tag": "click any node to adjust", "h": 340, "note": "illustrative"});
+initFlow(document.querySelector(".gflow"), {"title": "Creative engine", "cols": [{"t": "Inputs", "n": ["Product feed", "Brand kit", "Copy"], "on": [0, 1]}, {"t": "Variants", "n": ["Static", "Video", "Playable", "Native"], "on": [0, 1]}, {"t": "Test", "n": ["A/B", "Multi-arm"], "on": [1]}], "out": "Best creative wins", "h": 340});
 
 })();
 </script>

@@ -26,6 +26,9 @@ The 3dot14 marketing site (programmatic mobile DSP "Radian"; markets India, SEA,
 5. **CTV hero image:** `ctv.html` hero shows `images/ctv-hero.webp` (chamfer-clipped). The interactive living-room TV demo (`#roomW`) is hidden with `hidden`, not deleted, so it can be restored or moved.
 6. **20 new pages** generated from the advertisers.html shell with `tools/site-build/gen_pages.py` (content in `pages_content.py`). Copy is draft.
 
+## This repo: 3dot14_redesign_trial
+A trial copy of `design-v2` (from 3dot14_Website_Redesign, commit d0094fa) with a declutter pass applied: Scale slider removed; hero globe trimmed to one counter, one chart and Launch campaign (opens the lead form); campaign wizard, Fig. labels, Integrations, the 10-point DSP list, the bid-log terminal and the Fig. 03 stat band removed from home; Why Radian merged; retargeting widgets made static and its ROAS section replaced by a link to index.html#roas; CTV story sections merged, hidden TV room deleted; advertisers Targeting section folded into card 02; generated pages cut to 4 cards, How-it-works only on our-approach, flow widget kept on 6 pages; nav promo card/footers removed, Investors moved to footer. Live: https://akashgupta-ops.github.io/3dot14_redesign_trial/
+
 ## Open question
 The v2 design has no day/night theme, so the night image (`images/jakarta-night.webp`) isn't used yet. Ask before adding a theme toggle.
 

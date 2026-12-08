@@ -765,7 +765,7 @@ window.GO = {
 .ah.gsmall .copy{max-width:820px}
 .agrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .asec:first-child{border-top:0}
-/* steps: numbered editorial rows */
+/* steps: numbered editorial rows (our-approach only) */
 .gsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .gstep{border-top:1px solid rgba(11,18,32,.18);padding:20px 0 8px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s}
 .gstep:hover{border-top-color:var(--orange)}
@@ -824,6 +824,8 @@ window.GO = {
 /* flow widget canvas */
 .gflow{position:relative}.gflow canvas{position:absolute;inset:0;width:100%;height:100%}
 .gsum b{color:var(--text)}
+.acard h3{padding-right:40px}
+.gstats.g2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
 @media (max-width:1020px){.gsteps,.gstats{grid-template-columns:1fr 1fr}.gprose-grid{grid-template-columns:minmax(0,1fr)}.gaside{position:static}}
 @media (max-width:640px){.gsteps,.gstats,.agrid.g2{grid-template-columns:1fr}.grow,.gletter{grid-template-columns:minmax(0,1fr);gap:10px}.gl{font-size:44px}.gflow{height:300px!important}}
 </style>
@@ -912,14 +914,14 @@ window.GO = {
 
 
 <main>
-<section class="ah" id="top"><div class="wrap"><div class="copy"><div class="mono"><b>Channels</b> &nbsp; Gaming</div><h1>Find players who <em>keep playing.</em></h1><p class="lede">Acquire and re-engage players with Radian, optimised for retention, in-game events and payer value across mobile inventory.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#start" class="btn btn-o" data-lead>Grow your game <span class="ar">→</span></a><a href="#how" class="btn btn-g">How we help</a></div></div><div class="card reveal" role="region" aria-label="Your player path"><div class="ctop"><span class="t"><i></i>Your player path</span><span class="tag">click any node to adjust</span></div><div class="cv gflow" style="height:340px"><canvas aria-hidden="true"></canvas></div><div class="cfoot"><span class="gsum"></span><span class="note">illustrative</span></div></div></div></section><div class="wrap"><section class="asec" id="how"><div class="ash reveal"><span class="ey">Built for games</span><h2>From install to long-term player.</h2></div><div class="agrid"><article class="acard reveal"><span class="n">01</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1.1 1.7 2.8 2c1.7.3 2.8.8 2.8 2.1 0 1.2-1.2 2-2.8 2-1.2 0-2.2-.5-2.8-1.3M12 6.5v11"/></svg></span><h3>Payer modelling</h3><p>Find users whose behaviour looks like your paying players.</p></article><article class="acard reveal"><span class="n">02</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9.5 12l3.5 3.5L20 6"/><path d="M15 6h5v5"/></svg></span><h3>Retention goals</h3><p>Optimise for day-1, day-7 or later retention events.</p></article><article class="acard reveal"><span class="n">03</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.3 1.9L14.5 13.5h-5l-1.2 1.4A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4Z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11" r=".8"/><circle cx="17.5" cy="13" r=".8"/></svg></span><h3>Playable and video</h3><p>Run playable, rewarded and video creatives where players are.</p></article><article class="acard reveal"><span class="n">04</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><h3>Re-engagement</h3><p>Bring lapsed players back with timely, relevant creatives.</p></article><article class="acard reveal"><span class="n">05</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Fraud protection</h3><p>Keep budget away from invalid installs and fake events.</p></article><article class="acard reveal"><span class="n">06</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Cohort reporting</h3><p>Compare cohorts by source, creative and audience.</p></article></div></section><section class="asec"><div class="ash reveal"><span class="ey">How it works</span><h2>A loop that learns from your players.</h2></div><ol class="gsteps"><li class="gstep reveal"><span class="n">01</span><b>Goal</b><small>Pick the event that signals a valuable player.</small></li><li class="gstep reveal"><span class="n">02</span><b>Launch</b><small>Test audiences and creatives with a starting budget.</small></li><li class="gstep reveal"><span class="n">03</span><b>Learn</b><small>Read retention and payer signals by cohort.</small></li><li class="gstep reveal"><span class="n">04</span><b>Scale</b><small>Grow the combinations that bring loyal players.</small></li></ol></section><section class="asec"><div class="ash reveal"><span class="ey">Questions</span><h2>Gaming FAQ.</h2></div><div class="gfaqs"><details class="gfaq reveal"><summary>How quickly can a campaign go live?<i aria-hidden="true"></i></summary><p>Once goals, tracking and creatives are agreed, most campaigns can launch within days. We start with a test budget, read the early signals and scale what works.</p></details><details class="gfaq reveal"><summary>Which markets do you cover?<i aria-hidden="true"></i></summary><p>We run campaigns across India, Southeast Asia, MENA and LATAM, buying through 40+ major ad exchanges.</p></details><details class="gfaq reveal"><summary>How do you report results?<i aria-hidden="true"></i></summary><p>You get transparent reporting on delivery, cost and the in-app events that matter to you, plus a clear note on what we changed and why.</p></details></div></section></div>
+<section class="ah gsmall" id="top"><div class="wrap"><div class="copy"><div class="mono"><b>Channels</b> &nbsp; Gaming</div><h1>Find players who <em>keep playing.</em></h1><p class="lede">Acquire and re-engage players with Radian, optimised for retention, in-game events and payer value across mobile inventory.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#start" class="btn btn-o" data-lead>Grow your game <span class="ar">→</span></a><a href="#how" class="btn btn-g">How we help</a></div></div></div></section><div class="wrap"><section class="asec" id="how"><div class="ash reveal"><span class="ey">Built for games</span><h2>From install to long-term player.</h2></div><div class="agrid g2"><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1.1 1.7 2.8 2c1.7.3 2.8.8 2.8 2.1 0 1.2-1.2 2-2.8 2-1.2 0-2.2-.5-2.8-1.3M12 6.5v11"/></svg></span><h3>Payer modelling</h3><p>Find users whose behaviour looks like your paying players.</p></article><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9.5 12l3.5 3.5L20 6"/><path d="M15 6h5v5"/></svg></span><h3>Retention goals</h3><p>Optimise for day-1, day-7 or later retention events.</p></article><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.3 1.9L14.5 13.5h-5l-1.2 1.4A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4Z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11" r=".8"/><circle cx="17.5" cy="13" r=".8"/></svg></span><h3>Playable and video</h3><p>Run playable, rewarded and video creatives where players are.</p></article><article class="acard reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><h3>Re-engagement</h3><p>Bring lapsed players back with timely, relevant creatives.</p></article></div></section><section class="asec"><div class="ash reveal"><span class="ey">Questions</span><h2>Gaming FAQ.</h2></div><div class="gfaqs"><details class="gfaq reveal"><summary>How quickly can a campaign go live?<i aria-hidden="true"></i></summary><p>Once goals, tracking and creatives are agreed, most campaigns can launch within days. We start with a test budget, read the early signals and scale what works.</p></details><details class="gfaq reveal"><summary>Which markets do you cover?<i aria-hidden="true"></i></summary><p>We run campaigns across India, Southeast Asia, MENA and LATAM, buying through 40+ major ad exchanges.</p></details><details class="gfaq reveal"><summary>How do you report results?<i aria-hidden="true"></i></summary><p>You get transparent reporting on delivery, cost and the in-app events that matter to you, plus a clear note on what we changed and why.</p></details></div></section></div>
 <section style="padding:40px 0 112px" id="start">
   <div class="wrap">
     <div class="cta reveal">
       <canvas id="ctaField" aria-hidden="true"></canvas>
       <div class="in">
         <h2>Tell us about your game. <em>We'll find its best players.</em></h2>
-        <a href="#start" class="btn btn-o" id="ctaBtn" style="min-height:56px;padding:0 32px;font-size:17px">Get Started <span class="ar">→</span></a>
+        <a href="#start" class="btn btn-o" id="ctaBtn" data-lead style="min-height:56px;padding:0 32px;font-size:17px">Grow your game <span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -1052,57 +1054,6 @@ $('#ldForm').addEventListener('submit', async e => {
 
 
 
-/* ===================== FLOW WIDGET (new pages) =====================
-   Columns of selectable nodes feeding one outcome. Click a node to toggle it; lit paths carry moving signals.
-   Uses the GO node helpers from the Glass Orbit theme. Illustrative only. */
-function initFlow(host, cfg){
-  if (!host) return;
-  const cv = host.querySelector('canvas'), cx = cv.getContext('2d');
-  const card = host.closest('.card'), sum = card && card.querySelector('.gsum');
-  const RMF = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cols = cfg.cols, sel = cols.map(c => new Set(c.on || [0]));
-  let W = 0, H = 0, dpr = 1, hov = null, parts = [], fr = 0, vis = false;
-  const narrow = () => W < 520;
-  const font = () => narrow() ? '600 10.5px "PP Mori", "Hanken Grotesk", sans-serif' : '600 12.5px "PP Mori", "Hanken Grotesk", sans-serif';
-  const colX = k => W * (narrow() ? .1 : .09) + k * (W * (narrow() ? .58 : .62) / Math.max(1, cols.length - 1));
-  const outX = () => W * (narrow() ? .86 : .88);
-  const nodeY = (k, i) => { const n = cols[k].n.length; return H * .2 + (n === 1 ? H * .34 : i * (H * .66 / (n - 1))); };
-  function rect(k, i){ cx.font = font(); const w = cx.measureText(cols[k].n[i]).width + (narrow() ? 14 : 24), h = narrow() ? 24 : 30; return [colX(k) - w/2, nodeY(k,i) - h/2, w, h]; }
-  function size(){ const r = host.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
-  const bz = (a,b,c,d,t) => { const u = 1-t; return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d; };
-  function link(a, b){ const xm = (a[0]+b[0])/2; cx.beginPath(); cx.moveTo(a[0],a[1]); cx.bezierCurveTo(xm,a[1],xm,b[1],b[0],b[1]); }
-  function pts(){ return cols.map((c,k) => c.n.map((_,i) => [colX(k), nodeY(k,i)])); }
-  function summary(){ if (!sum) return; sum.innerHTML = `<b>${cfg.out}</b> via ` + cols.map((c,k) => [...sel[k]].sort().map(i => c.n[i]).join(', ')).join(' · '); }
-  function draw(){
-    cx.clearRect(0,0,W,H); const P = pts(), O = [outX(), H*.53];
-    cx.fillStyle = '#667391'; cx.font = '11.5px "PP Mori", "Hanken Grotesk", sans-serif'; cx.textAlign = 'center';
-    cols.forEach((c,k) => cx.fillText(c.t, colX(k), H*.08)); cx.fillText(cfg.outT || 'Outcome', O[0], H*.08);
-    for (let k = 0; k < cols.length; k++) cols[k].n.forEach((_, i) => {
-      const targets = k < cols.length-1 ? cols[k+1].n.map((_,j) => [P[k+1][j], sel[k].has(i) && sel[k+1].has(j)]) : [[[O[0] - (narrow()?36:58), O[1]], sel[k].has(i)]];
-      targets.forEach(([b,on]) => { cx.strokeStyle = on ? '#F26B1D' : 'rgba(11,18,32,.07)'; cx.lineWidth = on ? 2 : 1; link(P[k][i], b); cx.stroke(); });
-    });
-    if (!RMF && fr % 6 === 0){ const path = sel.map((s,k) => { const a = [...s]; return P[k][a[Math.random()*a.length|0]]; }); path.push([O[0] - (narrow()?36:58), O[1]]); parts.push({path, t:0}); }
-    for (let q = parts.length-1; q >= 0; q--){ const p = parts[q]; p.t += .008; if (p.t >= 1){ parts.splice(q,1); continue; }
-      const segs = p.path.length-1, s = p.t*segs, si = Math.min(segs-1, Math.floor(s)), tt = s-si, a = p.path[si], b = p.path[si+1], xm = (a[0]+b[0])/2;
-      cx.fillStyle = '#fff'; cx.strokeStyle = '#F26B1D'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(bz(a[0],xm,xm,b[0],tt), bz(a[1],a[1],b[1],b[1],tt), 3, 0, 6.283); cx.fill(); cx.stroke(); }
-    cols.forEach((c,k) => c.n.forEach((lab,i) => { const [x,y,w,h] = rect(k,i), on = sel[k].has(i), isH = hov && hov[0]===k && hov[1]===i;
-      cx.fillStyle = GO.node(cx,x,y,w,h,on,isH,15); cx.font = font(); cx.textAlign = 'center'; cx.fillText(lab, colX(k), nodeY(k,i) + (narrow()?3.5:4.5)); }));
-    const ow = narrow() ? 72 : 112, oh = narrow() ? 52 : 64;
-    cx.fillStyle = GO.out(cx, O[0]-ow/2, O[1]-oh/2, ow, oh, 16); cx.font = narrow() ? '600 10.5px "PP Mori", "Hanken Grotesk", sans-serif' : '600 13px "PP Mori", "Hanken Grotesk", sans-serif'; cx.textAlign = 'center';
-    const words = cfg.out.split(' '); if (words.length > 1 && cfg.out.length > 12){ const half = Math.ceil(words.length/2); cx.fillText(words.slice(0,half).join(' '), O[0], O[1]-3); cx.fillText(words.slice(half).join(' '), O[0], O[1]+13); } else cx.fillText(cfg.out, O[0], O[1]+4);
-  }
-  function hit(mx,my){ for (let k = 0; k < cols.length; k++) for (let i = 0; i < cols[k].n.length; i++){ const [x,y,w,h] = rect(k,i); if (mx>=x-4 && mx<=x+w+4 && my>=y-4 && my<=y+h+4) return [k,i]; } return null; }
-  cv.style.pointerEvents = 'auto';
-  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); hov = hit(e.clientX-r.left, e.clientY-r.top); cv.style.cursor = hov ? 'pointer' : 'default'; });
-  cv.addEventListener('pointerleave', () => { hov = null; });
-  cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), h = hit(e.clientX-r.left, e.clientY-r.top); if (!h) return; const s = sel[h[0]];
-    if (s.has(h[1])) { if (s.size > 1) s.delete(h[1]); } else s.add(h[1]); summary(); });
-  new IntersectionObserver(es => es.forEach(en => { vis = en.isIntersecting; }), {rootMargin:'80px'}).observe(host);
-  addEventListener('resize', size); size(); summary();
-  (function loop(){ fr++; if (vis || fr < 3) draw(); requestAnimationFrame(loop); })();
-}
-
-initFlow(document.querySelector(".gflow"), {"title": "Your player path", "cols": [{"t": "Inventory", "n": ["Games", "Apps", "Video", "Web"], "on": [0, 2]}, {"t": "Signals", "n": ["Genre", "Lookalike", "Device"], "on": [0, 1]}, {"t": "Optimise for", "n": ["Installs", "Day-7", "Payers"], "on": [1, 2]}], "out": "Loyal players", "tag": "click any node to adjust", "h": 340, "note": "illustrative"});
 
 })();
 </script>
