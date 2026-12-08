@@ -1100,11 +1100,20 @@ $('#launch').addEventListener('click', e => { const b = e.currentTarget; b.class
 /* headline type swap */
 const words = ['high-value users','loyal users','real conversions','higher LTVs'];
 let wi = 0; const typed = $('#typed');
-if(!RM) setInterval(async ()=>{
-  const cur = words[wi]; wi = (wi+1)%words.length; const nxt = words[wi];
-  for(let i=cur.length;i>=0;i--){ typed.textContent = cur.slice(0,i); await new Promise(r=>setTimeout(r,28)); }
-  for(let i=0;i<=nxt.length;i++){ typed.textContent = nxt.slice(0,i); await new Promise(r=>setTimeout(r,55)); }
-}, 4200);
+/* One run at a time (no overlapping runs), and it waits while the tab is hidden:
+   background tabs slow timers down, which used to stack up runs that all typed at once on return. */
+if(!RM) (async ()=>{
+  const wait = ms => new Promise(r=>setTimeout(r,ms));
+  const shown = () => new Promise(r=>{ if(!document.hidden) return r(); const f = () => { if(!document.hidden){ document.removeEventListener('visibilitychange',f); r(); } }; document.addEventListener('visibilitychange',f); });
+  for(;;){
+    const t0 = performance.now(); await shown();
+    const cur = words[wi]; wi = (wi+1)%words.length; const nxt = words[wi];
+    for(let i=cur.length;i>=0 && !document.hidden;i--){ typed.textContent = cur.slice(0,i); await wait(28); }
+    for(let i=0;i<=nxt.length && !document.hidden;i++){ typed.textContent = nxt.slice(0,i); await wait(55); }
+    typed.textContent = nxt;
+    await wait(Math.max(0, 4200 - (performance.now() - t0)));
+  }
+})();
 
 /* PLATFORM STEPPER + stage visuals */
 const stage = $('#stage'); let sx, SW, SH, sIdx = 0, sT = 0;
